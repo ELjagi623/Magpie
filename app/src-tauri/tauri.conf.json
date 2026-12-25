@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Magpie",
+  "mainBinaryName": "Magpie",
+  "version": "0.1.0",
+  "identifier": "io.github.eljagi623.magpie",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Magpie",
+        "width": 1080,
+        "height": 800,
+        "minWidth": 820,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://thumb.localhost thumb:; media-src 'self' http://asset.localhost asset:; connect-src ipc: http://ipc.localhost",
+      "assetProtocol": { "enable": true, "scope": [] }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "ELjagi623",
+    "license": "MIT",
+    "windows": { "nsis": { "languages": ["English", "SimpChinese"] } },
+    "icon": ["icons/32x32.png", "icons/icon.png", "icons/icon.ico"]
+  }
+}

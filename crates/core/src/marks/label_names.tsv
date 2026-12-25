@@ -1,0 +1,7 @@
+# 颜色标签在各软件、各语言里写进 xmp:Label 的名字（小写）。第一列是颜色，其余是名字，用制表符分隔。
+# Lightroom 默认写颜色名；Adobe Bridge 默认写 Select / Second / Approved / Review / To Do。
+red	red	select	红色	红	选择
+yellow	yellow	second	黄色	黄	第二
+green	green	approved	绿色	绿	已批准
+blue	blue	review	蓝色	蓝	审阅
+purple	purple	to do	紫色	紫	待办事宜

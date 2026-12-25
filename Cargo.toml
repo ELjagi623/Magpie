@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/platform", "crates/cli", "app/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# 图像解码和缩放在调试构建里也要优化，否则界面走查时缩略图慢一个数量级。
+[profile.dev.package.jpeg-decoder]
+opt-level = 3
+
+[profile.dev.package.fast_image_resize]
+opt-level = 3
+
+[profile.dev.package.jpeg-encoder]
+opt-level = 3

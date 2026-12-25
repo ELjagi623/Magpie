@@ -1,0 +1,916 @@
+# Magpie backend strings (English). Keys and placeholders mirror zh.toml.
+# Only [table] and key = "single line text" are used (checked by scripts/i18n-lint.mjs).
+
+[card.weak]
+zero_serial = "volume serial number is 0000-0000"
+duplicate_serial = "same serial number as another connected drive"
+ambiguous_known = "matches more than one registered card"
+
+[card.log]
+weak = "{root} has no unique serial number ({reason}) and may be confused with other cards. Card files are checked additionally when copying, resuming and clearing"
+session_ended = "Card session {session} ended ({root}). Its confirmations for clearing no longer apply"
+
+[timezone]
+invalid = "Invalid time zone: {value} (example: +08:00)"
+system = "system time zone"
+offset_too_large = "Time correction out of range (maximum about 100 years)"
+no_camera = "No files from this camera on the card"
+
+[timezone.log]
+set = "Display time zone: {value}. Files regrouped"
+offset = "Camera time correction: {camera} → {minutes} minutes"
+
+[capture]
+unsupported = "Capture time is not supported for this file type"
+bad_header = "Unrecognized file format (damaged file or wrong extension)"
+no_time = "No capture time in the file"
+read_error = "The file could not be read"
+
+[analyze.log]
+start = "Reading capture information: {root} ({count} files)"
+done = "Capture information read: {count} files, {timed} with a capture time"
+read_failed = "Could not read capture information: {file}: {error}"
+failed = "Could not read capture information: {error}"
+cancelled = "Reading capture information was cancelled"
+
+[analyze]
+not_ready = "Capture times have not been read yet"
+card_gone = "The card was not found. It may have been removed"
+internal = "Internal error while reading capture information"
+
+[grouping.error]
+no_group = "The group no longer exists"
+no_shot = "The files to move no longer exist"
+no_selection = "No files selected"
+merge_needs_two = "Select at least two groups"
+shot_not_in_group = "The split point is not in this group"
+split_at_start = "Cannot split before the first file"
+timed_unassign = "Files with a capture time can only be moved to a group or skipped"
+
+[grouping.problem]
+count_mismatch = "The groups contain {counted} files but the card has {total}. Read the card again"
+unassigned = "{count} files with unknown capture time are unassigned"
+name_empty = "Group {number} has no project name"
+name_invalid = "Group {number} has an invalid project name: only illegal characters, or too long"
+date_missing = "Group {number} has no date"
+duplicate_folder = "Two groups use the same folder \"{folder}\". Rename or merge them"
+nothing_selected = "No groups to copy"
+
+[grouping.start]
+no_root = "No storage location is set"
+card_changed = "Files on the card have changed ({file}). Read the card again and review the groups"
+stale = "The groups have changed. Review them and start again"
+target_exists = "Destination folders already exist. Add to them or change the names: {folders}"
+log = "Copying to {count} folders (display time zone {timezone})"
+log_folder = "  {folder}: {files} files{append}"
+log_append = ", adding to the existing folder"
+
+[fixture]
+not_empty = "The virtual card folder must be empty: {path}"
+
+[cli.dev]
+marked = "Written to: {path} (changed: {changed})"
+card_made = "Virtual card with capture times created: {path} ({count} media files)"
+library_made = "Performance test library created: {path} ({count} files)"
+focus_samples = "Synthetic focus-check photos created: {path} ({count})"
+
+[config]
+presets_removed = "Removed {count} invalid storage location presets"
+root_choice_cleared = "{field} pointed to an invalid preset or path and was cleared. Choose a storage location again"
+exclude_names_rejected = "Rejected in exclude_names: {names}. Not known operating system files. Use a camera management file rule to exclude other files"
+timezone_fixed = "display_timezone = {value} is invalid. Reset to the system time zone"
+corrections_removed = "Removed {count} invalid camera time corrections"
+language_fixed = "language = {value} is not supported. Reset to {fallback}"
+
+[import]
+manifest_saved = "Checksum record saved: {path}"
+manifest_name_taken = "No available checksum record name for session {id}"
+manifest_unreadable = "Could not parse checksum record {path}: {error}"
+quarantine_mismatch = "The quarantine copy differs from the original. The original was kept"
+card_content_changed = "The contents of {root} changed during the copy ({detail}). The card has no unique serial number and may have been replaced. The copy was stopped. Reinsert the original card and try again"
+detail_missing = "card file {file} no longer exists"
+detail_changed = "the size or modified time of card file {file} has changed"
+detail_media = "the system reported a media change"
+detail_session = "the card was removed or replaced"
+weak_resume_check = "This card has no unique serial number. Re-reading {count} card files ({size}) before resuming"
+weak_resume_mismatch = "The resume record does not match the card file. Copying it as a new file without overwriting: {file}"
+
+[clear.culled]
+no_local_copy = "No local copy. Cleared files cannot be recovered."
+
+[clear.refused]
+ack_required = "Windows reports this card as a local disk. Select the confirmation first"
+card_gone = "The card was not found. It may have been removed"
+session_ended = "The card was removed or replaced. Earlier copy and verification results no longer apply. Copy or verify again"
+content_mismatch = "Card files do not match the verification record. The card may have been replaced ({file}). Nothing was erased"
+sample_unreadable = "Could not read a card file for checking ({file}: {error}). Nothing was erased"
+weak_local_disk = "Windows reports {root} as a local disk without a unique serial number. It may be a hard drive. Format it in the camera"
+scan_failed = "Could not read the file list of the card: {error}"
+copy_incomplete = "The last copy did not finish. Copy again"
+nothing_confirmed = "No media on the card has a confirmed backup"
+changed_since_preview = "Card files or backup counts have changed. Nothing was erased. Confirm again"
+unbacked_ack_required = "Some media has no confirmed backup. Select the confirmation first"
+
+[clear.unconfirmed]
+added = "Not copied or verified this session"
+changed = "Changed after confirmation"
+missing = "No longer on the card"
+item = "{file} ({kind})"
+list = "Files: {items}"
+list_more = "Files (first {shown} of {total}): {items}"
+separator = "; "
+local_gone = "Local copy missing or changed"
+copy_failed = "Copy or verification failed"
+new = "No local copy"
+suspect_unverified = "Possible local copy, content not verified"
+suspect_differs = "Similar local file, content differs"
+not_verified = "Local copy found, not verified this session"
+verify_failed = "Verification failed"
+group_skipped = "Skipped in grouping"
+unknown_skipped = "Unrecognized file, skipped"
+culled = "Deleted while culling, no local copy"
+
+[clear.skip]
+local_gone = "Local copy is missing ({path}); kept"
+local_changed = "Local copy has changed ({path}); kept"
+local_unsure = "Could not confirm that the local copy is not on this card ({path}); kept"
+culled_mismatch = "Card file is unreadable or differs from the copy record; kept"
+
+[clear.log]
+fingerprint_failed = "Formatted, but updating the card registration failed: {error}"
+refused = "Clearing refused: {reason}"
+confirmed = "User confirmed clearing: {card}, mode \"{mode}\", {count} file(s)"
+breakdown = "Clearing: {copied} copied this session, {verified} backed up earlier and verified, {culled} deleted while culling; keeping {kept}"
+sampling = "This card has no unique serial number. Re-reading {count} card files ({size}) before clearing"
+sampling_ok = "Sample check passed"
+kept = "Backup not confirmed, kept: {file}"
+aborted = "Clearing stopped: {deleted} files deleted. Reason: {reason}"
+ground_lost = "Backup confirmation no longer valid: {file}: {reason}"
+unbacked = "User confirmed: {count} media file(s) ({size}) without a confirmed backup will be erased by formatting"
+
+[cli]
+root_not_there_yet = "{path} does not exist. Create it before copying"
+data_dir = "Data directory: {path}"
+unknown_title = "{count} unrecognized files (copied by default; use --skip-unknown to skip them):"
+excluded_title = "{count} items not copied:"
+item = "  {file}: {reason}"
+more = "  {count} more not listed; see the checksum record"
+manifest = "Checksum record: {path}"
+
+[config.management]
+invalid = "Camera management file rule `{pattern}` is invalid: {why}"
+empty = "the path is empty"
+not_relative = "it must be a path relative to the card root, separated by /"
+bad_segment = "it contains an empty segment, . or .."
+too_broad = "it is too broad: a segment cannot consist of wildcards only"
+removed = "Removed {count} invalid camera management file rules"
+row = "Camera management file rule {row}: {error}"
+duplicate = "Camera management file rule {row} `{pattern}` repeats an earlier one"
+
+[import.log]
+journal_torn = "Ignored {count} unreadable lines in the resume record: {path}"
+excluded_total = "{count} items not copied:"
+excluded = "Not copied: {file} ({reason}, {code})"
+excluded_more = "{count} more items not copied; see the checksum record"
+group_renamed = "The earlier suffix is taken by different content. The set is copied again under a new name and the earlier copy is kept: {file}"
+suffix_used = "A file with the same name but different content exists. The set gets the suffix _{suffix} ({base} -> {target})"
+
+[scan.log]
+done = "Scan complete: {copy} files to copy ({size}), {management} camera management files, {system} system items, {unknown} unrecognized files"
+system_skipped = "Skipped system item: {path}"
+symlink_skipped = "Skipped symbolic link: {path}"
+
+[plan]
+no_target = "The copy plan has no usable destination folder"
+bad_target = "The destination folder for {file} in the copy plan does not exist"
+nothing_to_copy = "No files to copy"
+
+[plan.log]
+unreviewed_copied = "Unrecognized file not in the reviewed list, copied by default: {file}"
+
+[exclude]
+group_skipped = "Skipped in grouping"
+user_skipped = "Unrecognized file, skipped"
+
+[exclude.scope]
+backed_up = "Backed up"
+suspect_unverified = "Possibly backed up (content not verified)"
+suspect_differs = "Possibly backed up (content differs)"
+culled = "Backed up, deleted while culling"
+copied_before = "Previously copied, not found locally"
+date = "Not on a selected capture date"
+
+[exclude.management]
+fuji_database = "Fujifilm camera data file"
+nikon_dsc = "Nikon camera management file"
+dpof_misc = "Camera auxiliary files such as print orders (DPOF)"
+sony_avf_info = "Sony AVCHD index file"
+canon_msc = "Canon camera management file"
+sony_settings = "Sony camera settings file"
+custom = "Custom camera management file rule"
+
+[exclude.system]
+os_item = "Operating system item"
+symlink = "Symbolic link"
+
+[records]
+not_found = "Checksum record not found for this copy: {id}"
+write_failed = "Could not write the copy record. Copied files are not affected but will show as possibly backed up: {error}"
+reveal_failed = "Could not open File Explorer: {error}"
+
+[scan.preview]
+card_gone = "The card was not found. It may have been removed"
+bad_policy = "Invalid setting for unrecognized files: {value}"
+
+[library]
+read_only = "The backup index is read-only and cannot be used: {path}"
+not_open = "The backup index is not open"
+root_unreadable = "Could not read the storage location: {root}"
+
+[library.log]
+opened = "Backup index opened: {root} ({files} files, {pending} folders remaining)"
+prepared = "Backup index built: {root} ({files} files)"
+reconciled = "Backup index updated: {root} ({files} files)"
+cancelled = "Backup index build cancelled. Completed work is kept"
+user_cancel = "User cancelled building the backup index"
+user_resume = "User resumed building the backup index"
+unavailable = "The storage location cannot be accessed: {root}"
+list_failed = "Could not read folder: {path}: {error}"
+rebuilt = "The backup index must be rebuilt: {path} ({reason}). The old file was renamed to .bad"
+damaged_in_use = "the index file is damaged"
+watch_failed = "Cannot monitor the storage location for changes: {error} (it will be checked at next start)"
+error = "Backup index error: {error}"
+
+[class]
+unknown_category = "Unknown category"
+not_ready = "No comparison result for this card yet"
+
+[class.log]
+records_unreadable = "Could not read the copy and mark records: {error}"
+read_failed = "Could not read a local file during comparison: {path}: {error}"
+index_error = "Backup comparison failed. All files count as not backed up: {error}"
+done = "Backup comparison complete: {root}: {backed} backed up, {suspect} possibly backed up, {culled} deleted while culling, {gone} previously copied but not found locally, {fresh} new ({candidates} local files checked, {bytes} read, {seconds} s){partial}"
+partial = "; incomplete: {reasons}"
+
+[class.category]
+backed_up = "Backed up"
+suspect_unverified = "Possibly backed up (content not verified)"
+suspect_differs = "Possibly backed up (content differs)"
+culled = "Backed up, deleted while culling"
+copied_before = "Previously copied, not found locally"
+new = "New"
+
+[class.reason]
+backed_up_marked = "Differs from the local copy only in marks. Verification is required before clearing"
+backed_up = "Copied and verified; the local copy is unchanged"
+no_record = "A matching local file exists without a copy record. Content not verified"
+record_mismatch = "The recorded local copy has changed or is missing. Another matching local file exists. Content not verified"
+content_differs = "A local file has the same name, capture time, camera and dimensions, but different content"
+culled = "Copied and verified, then deleted while culling"
+copied_before = "Previously copied to this storage location but not found locally. No backup"
+new = "No matching local file"
+unreadable = "The card file cannot be read and counts as not backed up"
+verified = "Verified this session; content is identical"
+verify_differs = "Verification failed: the local file differs from the card file"
+verify_failed = "Verification failed"
+local_changed = "The local file has changed or is missing since it was verified"
+
+[class.incomplete]
+no_root = "No storage location is set. Comparison is unavailable"
+preparing = "The backup index is being built. Some backed-up files may appear as new"
+cancelled = "The backup index is incomplete. Some backed-up files may appear as new"
+root_unavailable = "The storage location does not exist or cannot be accessed. All files count as not backed up"
+index_error = "The backup index failed. All files count as not backed up"
+root_on_card = "The storage location is on this card. All files count as not backed up"
+unreadable_dirs = "Some folders in the storage location cannot be read. Backups in them were not compared"
+local_read_errors = "Some local files cannot be read and were not compared"
+card_read_errors = "Some card files cannot be read and count as not backed up"
+records_error = "The copy records cannot be read. All files count as not backed up"
+
+[copy]
+no_new_files = "No new files to copy. No folder was created"
+no_files_on_days = "No files to copy on the selected capture dates. No folder was created"
+
+[copy.scope]
+unknown = "Invalid copy scope: {mode}"
+stale = "The backup comparison has changed. Review it and start again"
+not_ready = "The backup comparison is not finished. Wait, or choose \"All media\""
+no_dates = "Select at least one capture date"
+dates_not_ready = "Capture times have not been read yet. Selection by date is unavailable"
+dates_stale = "Capture dates have changed. Select them again"
+
+[verify]
+session_ended = "The card was removed or replaced during verification. The results no longer apply"
+not_ready = "Capture information or the backup comparison is not ready. Try again shortly"
+nothing = "No files to verify"
+
+[verify.failed]
+content_differs = "The local file differs from the card file"
+no_candidate = "The local file is missing or has a different size"
+on_card = "The matching file is on this card and does not count as a backup"
+unidentifiable = "Could not confirm that the local file is not on this card"
+local_unreadable = "The local file cannot be read"
+local_changed = "The local file changed during verification"
+cached = "This location does not support uncached reads and cannot be verified"
+card_unreadable = "The card file cannot be read"
+card_changed = "The card file has changed since it was scanned"
+
+[verify.log]
+start = "Verifying backups: {count} file(s) ({size})"
+done = "Verification complete: {ok} passed, {failed} failed; read {card} from the card, {local} locally"
+failed = "Verification failed: {file}: {reason}"
+cancelled = "Verification cancelled. Passed results are kept"
+
+[app]
+thread_spawn = "Cannot start the background task: {error}"
+
+[app.busy]
+verify = "Verifying backups. Wait for it to finish or cancel it"
+clear = "Clearing in progress"
+
+[localcopy]
+backing_unclear = "Cannot determine which volume holds this virtual disk"
+
+[target]
+root_missing = "The storage location does not exist: {path}. Check the drive connection or choose a storage location again"
+
+[storage.reason]
+volume_absent = "drive not detected"
+other_volume = "the path is now on a different drive"
+folder_missing = "the folder does not exist"
+no_identity = "the drive has no unique identifier"
+identity_changed = "the drive identifier has changed (reformatted or replaced)"
+redirected = "the folder links to a different drive"
+query_failed = "drive information could not be read"
+
+[storage.refused]
+no_root = "No storage location is set"
+not_connected = "Storage location \"{name}\" is not connected: {reason} ({path}). Nothing was written"
+unconfirmed = "Storage location \"{name}\" cannot be confirmed: {reason} ({path}). Nothing was written. Choose a storage location again"
+
+[storage.preset]
+name_empty = "The preset name cannot be empty"
+name_invalid = "The preset name cannot exceed {max} characters or contain control characters"
+folder_missing = "The folder does not exist: {path}"
+name_taken = "Preset name already exists: {name}"
+not_found = "The preset does not exist. It may have been deleted"
+not_selectable = "Storage location \"{name}\" cannot be selected: {reason}"
+
+[storage.log]
+selected = "Storage location switched to \"{name}\" ({path})"
+added = "Added storage location preset \"{name}\" ({path})"
+renamed = "Renamed storage location preset \"{old}\" to \"{name}\""
+deleted = "Deleted storage location preset \"{name}\""
+state = "Storage location \"{name}\": {state} ({path})"
+state_connected = "connected"
+state_not_connected = "not connected"
+state_unconfirmed = "cannot be confirmed"
+
+[cull]
+not_a_folder = "The folder does not exist: {path}"
+bad_path = "Invalid folder path"
+cannot_list = "Cannot open folder: {path} ({error})"
+stale_request = "Another folder has been selected"
+
+[viewer]
+cancelled = "Another file has been selected"
+not_a_video = "This is not a video in the open folder"
+file_gone = "The file no longer exists"
+cannot_open = "Could not open the file: {error}"
+
+[thumb]
+empty = "Empty file (0 bytes)"
+unsupported = "Unsupported file type"
+no_preview = "No embedded preview"
+decode_failed = "Cannot decode the image (the file may be damaged)"
+read_failed = "Read error"
+video_failed = "Could not get a video frame"
+too_large = "File too large for a thumbnail"
+
+[cull.log]
+root = "Culling location changed to \"{name}\""
+follow = "Culling location now uses the copy storage location"
+cache_cleared = "Thumbnail cache cleared: {count} files"
+
+[cull.cache]
+bad_limit = "The thumbnail cache limit must be {low}–{high} MB"
+
+[writelock]
+job = "A copy or verification is in progress here. Changes are not possible until it finishes"
+card = "Files on a card cannot be changed"
+card_unknown = "Cannot confirm whether this location is on a card. Changes are not possible"
+
+[mark.error]
+readonly = "The file or its location is read-only"
+in_use = "The file is in use by another program"
+access_denied = "No permission to change this file, or it is in use"
+gone = "The file or its drive cannot be accessed"
+disk_full = "Not enough disk space"
+changed = "Another program changed the file while saving. The mark was not written"
+verify_failed = "Verification after writing failed. The original content was kept"
+io = "Could not read or write the file"
+record_failed = "The mark record could not be written. The file was not changed"
+unsupported = "This file type cannot be marked"
+shared_sidecar = "RAW files with the same name share one .xmp. The mark was not written"
+multiple_sidecars = "This RAW file has more than one .xmp. The mark was not written"
+leftover = "A temporary file from an earlier save cannot be removed. Delete it manually and try again"
+too_big = "The file is too large. The mark was not written"
+interrupted = "Saving was interrupted"
+dng_declined = "DNG marking is turned off. Change this in Settings"
+bad_request = "Invalid marking request"
+folder_changed = "The open folder has changed. Try again"
+
+[mark.refused]
+not_jpeg = "The content is not JPEG. The mark was not written"
+truncated = "The file is incomplete. The mark was not written"
+bad_segment = "The file structure cannot be parsed. The mark was not written"
+multiple_xmp = "The file has more than one XMP block. The mark was not written"
+extended_without_standard = "Non-standard XMP (extended part only). The mark was not written"
+not_utf8 = "The XMP is not UTF-8. The mark was not written"
+bad_xml = "The XMP cannot be parsed. The mark was not written"
+structure = "The XMP structure is not recognized. The mark was not written"
+conflicting = "The XMP has conflicting values for one property. The mark was not written"
+complex_property = "The rating or label structure in the XMP is not supported. The mark was not written"
+read_only_packet = "The XMP is declared read-only. The mark was not written"
+too_large = "The XMP would exceed the JPEG size limit. The mark was not written"
+after_mpf = "Writing would break the embedded image index. The mark was not written"
+no_description = "The XMP has no place to write to. The mark was not written"
+bad_value = "The mark contains characters not supported in XMP"
+self_check = "The self-check before writing failed. The mark was not written"
+
+[mark.log]
+closed_early = "The window was closed before all marks were saved"
+saved = "Mark written: {path}"
+failed = "Mark not written: {path}: {reason}"
+cleaned = "Removed a temporary file from an earlier save: {path}"
+restored = "An earlier save was interrupted. Restored from the backup: {path}"
+backup_kept = "A backup file from an earlier save does not match the current photo and was kept: {path}"
+dng_choice = "DNG marking changed to: {choice}"
+set_aside = "An earlier save was interrupted and the file is incomplete. It was renamed to {aside} and restored from the backup: {path}"
+newer_kept = "Another program changed the file while the mark was being saved. That version was kept and the mark was not saved: {path}"
+
+[pair.none]
+no_partner = "no file with the same name"
+multiple = "more than one file with the same name"
+time = "capture times differ by more than 1 second"
+camera = "different cameras"
+unreadable = "capture information cannot be read"
+not_ready = "capture information is still being read"
+
+[delete.refused]
+network = "Network locations do not support the Recycle Bin. Nothing was deleted ({detail})"
+removable = "Removable drives do not support the Recycle Bin. Nothing was deleted ({detail})"
+not_fixed = "This is not a local fixed disk. Nothing was deleted ({detail})"
+unknown_volume = "Cannot determine which drive the files are on. Nothing was deleted ({detail})"
+bin_unavailable = "The Recycle Bin of this drive cannot be accessed. Nothing was deleted: {detail}"
+bin_disabled = "The Recycle Bin of this drive is set to delete files immediately. Nothing was deleted ({detail}). Change this in the Recycle Bin properties and try again"
+bin_unknown = "The Recycle Bin settings of this drive cannot be read. Nothing was deleted ({detail}). Open the Recycle Bin properties, click OK and try again"
+over_capacity = "The files exceed the Recycle Bin limit. Nothing was deleted: {detail}. Delete in smaller batches or raise the limit"
+would_purge = "The Recycle Bin does not have enough space; continuing would permanently remove items already in it. Nothing was deleted: {detail}. Clean up the Recycle Bin or raise its limit"
+path = "Some paths are too long, or names end with a dot or space, which the Recycle Bin does not support. Nothing was deleted ({detail})"
+not_a_file = "The selection includes an item that is not a regular file. Nothing was deleted ({detail})"
+log_failed = "The deletion record cannot be written. Nothing was deleted ({detail})"
+gone = "Some files no longer exist. Nothing was deleted ({detail})"
+folder_changed = "The folder or its files have changed. Select again"
+loading = "The folder is still being read. Try again when it finishes"
+nothing = "No photos or videos in the selection"
+marks_pending = "Marks are being saved. Try again when it finishes"
+changed_since_preview = "The files to delete have changed. Nothing was deleted. Confirm again"
+
+[delete.failed]
+gone = "The file no longer exists"
+changed = "The file changed after confirmation; not deleted"
+in_use = "The file is in use by another program"
+access_denied = "No permission to delete"
+io = "Could not delete the file"
+would_not_recycle = "Windows cannot move this file to the Recycle Bin; not deleted"
+unconfirmed = "The file was removed, but its presence in the Recycle Bin cannot be confirmed. Check the Recycle Bin"
+
+[delete.kept]
+aborted = "Deletion was stopped; this file was not processed"
+sidecar = "Its RAW file was not deleted, or another RAW with the same name uses it"
+
+[delete.log]
+start = "Moving to the Recycle Bin: {count} file(s) ({size})"
+deleted = "Moved to the Recycle Bin: {path}"
+failed = "Not deleted: {path}: {reason}"
+kept = "Kept: {path}: {reason}"
+not_recorded = "Cannot read {path}. It was not recorded as deleted while culling: {error}"
+log_failed = "The deletion record cannot be written. Deletion stopped: {error}"
+finished = "Deletion complete: {deleted} moved to the Recycle Bin, {failed} failed, {kept} kept; {culled} recorded as deleted while culling"
+refused = "Nothing was deleted: {reason}"
+
+[sync.refused]
+loading = "The folder is still being read. Try again when it finishes"
+marks_pending = "Marks are being saved. Try again when it finishes"
+changed_since_preview = "Marks have changed. Nothing was synced. Confirm again"
+
+[sync.log]
+start = "Syncing marks ({direction}): {count} file(s)"
+
+[focus.unsure]
+few_details = "Not enough detail"
+dark = "Too dark"
+bright = "Too bright"
+noisy = "Too much noise"
+too_small = "Photo too small"
+preview_small = "Embedded RAW preview too small"
+no_preview = "No usable embedded preview in the RAW file"
+unreadable = "The photo cannot be opened"
+
+[focus.error]
+read_failed = "Cannot read the file (drive disconnected or file in use); not analyzed"
+unsupported = "Not a photo; not analyzed"
+changed = "The file changed during analysis; result discarded"
+
+[focus.refused]
+busy = "A focus check is in progress. Wait for it to finish or cancel it"
+folder_changed = "The open folder has changed. Try again"
+bad_request = "Invalid request"
+loading = "The folder is still being read. Try again when it finishes"
+keep_unreadable = "Cannot read the Keep marks ({error}). Nothing was deleted"
+nothing = "No photos to delete at the current strictness"
+changed_since_preview = "Results or marks have changed. Nothing was deleted. Confirm again"
+
+[focus.keep]
+failed = "The Keep mark was not saved: {error}"
+
+[focus.log]
+start = "Focus check started: {count} photo(s)"
+finished = "Focus check complete: {done} photo(s), {failed} failed, {seconds} s"
+cancelled = "Focus check cancelled: {done} / {total} analyzed"
+failed = "Not analyzed: {path}: {reason}"
+kept = "Marked as Keep: {count} photo(s)"
+unkept = "Keep removed: {count} photo(s)"
+delete = "Deleting possibly out-of-focus photos: {count} (strictness {strictness})"
+
+[error]
+no_home_dir = "Could not determine the user settings folder"
+io = "Could not read or write a file: {path}: {source}"
+config_parse = "Invalid settings file format: {path}: {message}"
+config_serialize = "Could not save the settings: {message}"
+invalid_config = "Invalid setting: {message}"
+logging_init = "Could not start logging: {message}"
+target_exists = "The destination folder already exists: {path}. Add to it or change the name"
+destination_on_card = "The destination {dest} is on the source card {card}"
+insufficient_space = "Not enough space on the destination drive: {needed} needed, {available} available"
+card_removed = "The card was removed or cannot be accessed: {path}"
+card_swapped = "A different card was inserted at {root} during the copy (serial {expected} → {found}). The copy was stopped"
+destination_full = "The destination drive is full: {path}. Free up space and try again"
+destination_not_writable = "No permission to write to the destination folder: {path}"
+destination_removed = "The destination drive was disconnected or the folder no longer exists: {path}"
+cancelled = "Cancelled"
+manifest = "Checksum record error: {message}"
+clear_refused = "Cannot clear the card: {reason}"
+
+[clear.guard]
+not_verified = "Some files failed verification in the last copy. Copy again"
+virtual_format = "Folder sources cannot be formatted"
+folder_missing = "The folder does not exist: {path}"
+folder_volume_query = "Could not determine the drive of this folder: {error}"
+folder_on_system = "{path} is on the system drive and cannot be cleared"
+folder_overlap = "The source folder overlaps the destination folder"
+list_volumes = "Could not list drives: {error}"
+card_removed = "{root} was removed or cannot be accessed"
+different_card = "{root} is now a different card ({label}, {serial})"
+system_disk = "{root} is the system drive"
+pagefile = "{root} has a page file and may be used by the system"
+drive_kind = "{root} is not a local memory card (type {kind})"
+target_volume_query = "Could not determine the drive of the destination folder: {error}"
+dest_on_card = "The storage location is on this card"
+local_disk_warning = "Windows reports {root} as a local disk (bus {bus})."
+local_disk_unregistered = "Windows reports {root} as a local disk. If it is a memory card in a card reader, register it first with \"Add card manually\""
+format_filesystem = "Formatting as {fs} is not supported"
+fat32_too_large = "Windows cannot format volumes larger than 32 GB as FAT32 (this card: {size}). Format it in the camera"
+swapped_before_execute = "The drive letter now holds a different card"
+removed_before_execute = "The card was removed"
+wrong_plan_delete = "The clearing method is not \"Delete media files\""
+wrong_plan_format = "The clearing method is not \"Quick format\""
+different_content = "The contents of {root} do not match the card copied this session. It may have been replaced. Reinsert the card and try again"
+
+[clear.delete]
+bad_path = "Invalid path"
+gone = "No longer exists"
+metadata_failed = "Could not read file info: {error}"
+not_a_file = "No longer a regular file"
+changed = "Changed after copying"
+read_only = "Read-only file (it may be protected in the camera)"
+failed = "Could not delete: {error}"
+
+[clear.run]
+delete_start = "Clearing card (delete media files): {card}, {count} files, {size}"
+skipped = "Clearing skipped: {file}: {reason}"
+failed = "Clearing failed: {file}: {reason}"
+delete_done = "Clearing finished: {deleted} files deleted ({size}), {skipped} skipped, {failed} failed"
+format_start = "Starting quick format: {card} ({fs}, keeping the label \"{label}\")"
+format_failed = "Format failed: {error}"
+format_done = "Format finished: new serial {serial}"
+format_done_fingerprint = "Format finished: new serial {serial}. Registration updated"
+eject_folder = "Folder sources do not need to be ejected"
+eject_failed_log = "Could not eject: {root}: {error}"
+eject_failed = "Could not eject: {error}"
+ejected = "Ejected: {root}"
+
+[card.basis]
+known = "Registered card"
+manual = "Added manually"
+manual_once = "Added manually (this time only)"
+
+[card.text]
+describe = "{root} \"{label}\" serial {serial} {fs} capacity {total} used {used}"
+virtual = "Virtual card {root}"
+basis_separator = ", "
+virtual_missing = "The virtual card folder does not exist: {path}"
+folder_missing = "The folder does not exist or cannot be accessed: {path}"
+system_root = "{root} is the system drive and cannot be used as a card"
+
+[card.event]
+removed = "Card removed: {card}"
+inserted = "Card detected: {card} (identification: {basis})"
+
+[config.rule]
+dcim = "Generic camera (DCIM)"
+sony_xavc = "Sony XAVC S / HS video"
+avchd = "AVCHD video (Sony, Panasonic, etc.)"
+sony_xdcam = "Sony XDCAM / FX series"
+canon_cinema = "Canon Cinema EOS"
+
+[config.fix]
+schema_version = "Settings version {found} differs from the current version {current}; read as the current version"
+poll_interval = "poll_interval_ms = {value} is outside {min}–{max}; reset to {default}"
+default_root = "default_root is invalid ({error}) and was cleared. Choose a storage location again"
+rules_removed = "Removed {count} card detection rules with invalid paths"
+layout_default = "The default project folder structure is now \"Single folder\". Change this in Settings"
+templates_removed = "Removed {count} invalid folder structure templates"
+default_template = "The default folder structure template no longer exists and was cleared"
+
+[config.check]
+poll_interval = "The polling interval must be {min}–{max} ms"
+rule_name_missing = "Card detection rule {row} has no name"
+rule_row = "Rule {row}: {error}"
+rule_duplicate = "Card detection rule {row} repeats the path `{path}`"
+root_not_absolute = "The storage location must be a full path: {path}"
+rule_path = "Card detection rule path `{path}` {why}"
+rule_path_empty = "is empty"
+rule_path_not_relative = "must be relative to the drive root"
+rule_path_bad_segment = "contains an empty segment, `.` or `..`"
+
+[config.log]
+created = "Created default settings: {path}"
+fixed = "Settings repaired: {fix}"
+loaded = "Settings loaded: {path}"
+corrupt = "The settings file could not be parsed. It was backed up as {backup} and default settings were restored. Reason: {reason}"
+
+[config.file]
+title = "Magpie settings file"
+hint = "You can edit this by hand; close Magpie first. If the format is wrong, Magpie backs this file up as .broken-* and uses default settings."
+
+[naming]
+empty_after_filter = "The project name \"{name}\" contains only illegal characters. Enter another name"
+too_long = "The project name is too long (maximum {max} characters)"
+bad_date = "Invalid date: {date} (use year-month-day)"
+
+[target.log]
+append = "Adding to existing folder: {path}"
+created = "Created project folder: {path}"
+
+[logging]
+file_failed = "Could not write the log file ({dir}): {error}"
+unknown_location = "unknown location"
+no_message = "(no message)"
+panic = "Internal error (panic): {payload}, at {location}"
+
+[diag]
+with_detail = "{hint} ({error})"
+in_use = "The file is in use by another program"
+access_denied = "Permission denied (access denied)"
+read_error = "Data read error. The card may have bad sectors or the card reader may have a poor connection"
+not_ready = "The device is not ready or was disconnected"
+disk_full = "The disk is full"
+path_too_long = "The file name or path is too long"
+not_found = "The file or folder does not exist"
+permission_denied = "Permission denied"
+
+[target.error]
+file_in_the_way = "A file with the same name exists at the destination: {path}"
+
+[discard]
+with_detail = "{reason} ({detail})"
+already_finished = "The copy has already finished and cannot be cancelled"
+
+[discard.kept]
+destination_gone = "the destination folder is missing or the drive was replaced"
+changed = "changed after copying"
+not_plain = "not a regular file, or its path contains a link"
+on_card = "located on the card"
+unidentifiable = "could not be confirmed as a file from this copy"
+card_gone = "the card was removed or replaced, so the original cannot be confirmed"
+original_differs = "the original on the card is missing or differs"
+records_failed = "its copy record could not be revoked"
+delete_failed = "could not be deleted"
+
+[discard.log]
+start = "Deleting files from this copy: {count} ({size})"
+done = "Cancellation complete: {deleted} files ({size}) and {folders} empty folders deleted, {kept} kept, {gone} already missing"
+kept = "Kept: {path}: {reason}"
+journal_failed = "Could not write the resume record while cancelling: {error}"
+stopped_by = "The copy stopped for another reason during cancellation: {error}"
+
+[import.stage]
+open_source = "Opening the card file"
+read_source = "Reading the card file"
+read_dest = "Reading the destination file"
+create_dirs = "Creating the destination folder"
+clean_tmp = "Removing the temporary file"
+promote = "Renaming the temporary file"
+create_tmp = "Creating the temporary file"
+write = "Writing the destination file"
+set_mtime = "Setting the modified time"
+flush = "Flushing to disk"
+
+[import.run]
+start = "Copy started: {card} → {targets} (structure {layout}, algorithm {hash})"
+resumed = "Resuming: skipping {count} files already copied"
+copy_done = "Copying complete: {copied} copied, {identical} already at destination, {resumed} skipped on resume, {failed} failed"
+verify_ok = "Verification passed: {count} files, {size}"
+verify_failed = "Verification failed: {failed} of {total} files. Copy the card again to retry"
+clean_tmp = "Removed a temporary file from an interrupted copy: {path}"
+space_unknown = "Could not check free space on the destination drive. Space check skipped: {error}"
+space_check = "Space check: {needed} needed ({raw} of files, estimated with {cluster} clusters), {free} free on the destination drive"
+unknown = "unknown"
+needed_with_margin = "{size} (including {margin} reserve)"
+cancelled = "Copy cancelled. Copy the card again to resume"
+paused = "Copy paused"
+continued = "Copy continued"
+cancel_discard = "Copy cancelled. Files from this copy will be deleted"
+file_failed = "Could not copy: {file}: {reason}"
+no_free_name = "Too many files with the same name. No available name for {file}"
+check_dest_failed = "Could not check the destination: {error}"
+requarantined = "The file that failed verification was moved to {path}. Copying again: {file}"
+quarantine_failed = "Could not move the file that failed verification: {error}"
+identical = "Identical file at the destination, skipped: {file}"
+unstable_read = "Two reads of the same card file returned different data. The card or card reader may be faulty"
+retry = "{file}: {error}; attempt {attempt} failed, retrying (up to {max} attempts)"
+retried = "{error} (tried {max} times)"
+retry_ok = "{file}: read succeeded on attempt {attempt}"
+promote_retry = "Could not rename the temporary file, retrying: {path}: {error}"
+size_changed = "The file size changed during the copy ({expected} bytes when scanned, {actual} bytes read)"
+cached_read = "The destination drive does not support uncached reads. Verification may read from the system cache"
+stage_failed = "{stage} failed: {error}"
+stage_fatal = "{stage} failed. The copy was stopped: {error}"
+verify_start = "Verifying destination files: {size}"
+dest_size_changed = "The destination file size changed (expected {expected}, now {actual})"
+dest_gone = "The destination file is missing or cannot be accessed: {error}"
+verify_size_mismatch = "Verification failed: destination file size {actual} does not match the source {expected}"
+verify_hash_mismatch = "Verification failed: the destination file does not match the source"
+while_verifying = "While verifying: {error}"
+verify_file_failed = "Verification failed: {source} → {dest}: {reason}"
+card_swapped = "A different card is now at {root}: serial {expected} → {found}"
+card_removed = "The card was removed or cannot be accessed: {root} ({error})"
+
+[platform]
+target_exists = "The destination already exists"
+eject_open_failed = "Could not open the drive. Use Safely Remove Hardware in the system tray: {error}"
+eject_in_use = "A card file is in use by another program. The card cannot be ejected: {error}"
+bad_drive_letter = "Invalid drive letter"
+unsupported_fs = "Formatting as {fs} is not supported"
+uac_cancelled = "Administrator approval was cancelled. Nothing was formatted"
+format_swapped = "The drive letter now holds a different card. Nothing was formatted"
+format_failed = "Format failed (exit code {code}): {detail}"
+path_missing = "Neither the path nor its parent folders exist: {path}"
+
+[cli.text]
+error = "Error: {error}"
+logging_failed = "Could not start logging"
+started = "Magpie {version} started"
+config_load_failed = "Could not read the settings"
+config_corrupt = "The settings file was damaged and was backed up to {path}"
+config_save_failed = "Could not save the settings"
+read_failed = "Reading {path}"
+root_set = "Storage location set: {old} → {new}"
+root_unset = "(not set)"
+card_desc = "{root} \"{label}\" serial {serial}"
+remembered = "Card registered: {card}"
+already_remembered = "This card is already registered: {card}"
+fixed_disk = "Windows reports {root} as a fixed disk. If it is a hard drive rather than a card reader, remove it with cardcopy forget"
+one_time_folder = "{path} is a folder on a fixed or system disk and cannot be registered. To copy it, use: cardcopy copy --virtual \"{path}\" …"
+forget_none = "No registered card has the serial {serial}"
+forgotten = "Removed registered card: \"{label}\" serial {serial}"
+virtual_made = "Virtual card created: {path} ({count} media files)"
+exit = "Magpie exited normally"
+config_file = "Settings file: {path}"
+log_dir = "Log folder: {path}"
+root = "Storage location: {path}"
+root_none = "Storage location: not set (use cardcopy config set-root <path>)"
+layout = "Folder structure: {layout}"
+hash = "Checksum algorithm: {hash}"
+rules = "Card detection rules: {rules}"
+known_count = "Registered cards: {count}"
+list_volumes_failed = "Could not list drives"
+list_volumes_error = "Could not list drives: {error}"
+volumes = "Drives:"
+volume = "  {root} \"{label}\" {kind} bus {bus}{system}{pagefile} {fs} serial {serial} capacity {total} used {used}"
+system_tag = " (system drive)"
+pagefile_tag = " (has page file)"
+no_cards = "No cards detected."
+cards = "Cards:"
+known_title = "Registered cards:"
+known_item = "  \"{label}\" serial {serial} (added {added})"
+bad_serial = "Invalid serial: {value} (should be XXXX-XXXX)"
+card_line = "  {card} (identification: {basis})"
+card_files = "    {count} files, {size} total"
+card_scan_failed = "    Could not read the file list: {error}"
+watching = "Watching for cards every {interval} ms. Press Ctrl+C to quit…"
+removed = "  Removed: {root}"
+no_root = "No storage location is set. Run cardcopy config set-root <path>, or use --root"
+target = "Destination folder: {path}"
+user_choice = "User chose: project \"{project}\", date {date}, destination {path}"
+user_choice_append = "User chose: project \"{project}\", date {date}, destination {path}, adding to the existing folder"
+phase_copy = "Copy"
+phase_verify = "Verify"
+eta = "{eta} left"
+summary = "{files} source files ({size}): {copied} copied, {identical} already at destination, {resumed} resumed, {verified} verified earlier, {failed} failed"
+verify_ok = "Verification: all passed ✔"
+verify_failed = "Verification: failed ✘. Failed files:"
+retry_hint = "To copy these files again, run the same command with --append"
+bad_drive = "Invalid drive letter: {value}"
+system_drive = "{letter}: is the system drive and cannot be used as a card"
+not_a_card = "{letter}: was not detected as a card (it does not exist, is empty, or has no DCIM or similar folder). If it is a card, use --virtual {path}"
+
+[app.input]
+bad_layout = "Invalid folder structure: {value}"
+bad_hash = "Invalid checksum algorithm: {value}"
+bad_clear_mode = "Invalid clearing method: {value}"
+
+[app.clear_mode]
+delete = "Delete media files"
+format = "Quick format"
+
+[app.language]
+unsupported = "Unsupported language: {value} (use en or zh)"
+changed = "Language switched to {language}"
+name_en = "English"
+name_zh = "Chinese"
+
+[app.text]
+emit_failed = "Could not send the {event} event to the window: {error}"
+no_config_dir = "Cannot find the settings folder: {error}"
+logging_failed = "Could not start logging: {error}"
+started = "Magpie {version} started (desktop app)"
+config_load_failed = "Could not read the settings: {error}"
+config_corrupt = "The settings file was damaged and was backed up as {path}"
+closed_while_copying = "The window was closed during a copy. Copy the card again to resume"
+exit = "Magpie exited normally"
+run_failed = "The app window failed: {error}"
+event_serialize_failed = "Could not serialize the {event} event: {error}"
+config_save_failed = "Could not save the settings: {error}"
+list_volumes_failed = "Could not list drives: {error}"
+watcher_panic = "Internal error while detecting cards. Detection continues"
+stats_failed = "Could not count files on the card: {root}: {error}"
+virtual_added = "User added a virtual card: {path}"
+folder_listed = "This folder is already in the list"
+card_removed = "The card was removed"
+manual_failed = "Could not add the card: {path}: {error}"
+manual_registered = "User registered a card: {root} \"{label}\" serial {serial}"
+manual_known = "This card is already registered: {root} \"{label}\" serial {serial}"
+manual_fixed_disk = "Windows reports {root} as a local disk. If it is a hard drive rather than a card reader, remove it in Settings"
+manual_message_new = "Card registered (label \"{label}\", serial {serial}). It will be detected automatically."
+manual_message_known = "This card is already registered (label \"{label}\", serial {serial})."
+manual_one_time = "User added a folder source (this time only): {path}"
+manual_one_time_message = "A folder on a fixed or system disk is used as a source this time only and is not registered."
+template_saved = "Folder template saved: {name}"
+settings_saved = "Settings saved: storage location {root}, structure {layout}, algorithm {hash}, {rules} card detection rules ({enabled} on)"
+not_set = "not set"
+known_removed = "User removed a registered card: \"{label}\" serial {serial}"
+virtual_removed = "User removed a virtual card: {key}"
+project_required = "Enter a project name"
+user_choice = "User chose: card {card}, project \"{project}\", date {date}, destination {path}"
+user_choice_append = "User chose: card {card}, project \"{project}\", date {date}, destination {path} (adding to the existing folder)"
+copy_running = "A copy is in progress"
+copy_aborted = "Copy stopped: {error}"
+copy_thread_failed = "Could not start the copy: {error}"
+copy_cancel_requested = "User requested to cancel the copy and delete copied files"
+copy_pause_requested = "User requested to pause the copy"
+no_copy_running = "No copy in progress"
+copy_ending = "The copy is about to finish"
+eject_busy = "A task is in progress. The card cannot be ejected"
+eject_requested = "User requested to eject: {root}"
+internal_error = "Internal error. The task was stopped; see the activity log"
+nothing_to_clear = "No card to clear. Complete a verified copy first"
+
+[import.layout_name]
+preserve_structure = "original folder structure"
+flat = "single folder"
+custom = "custom folders"
+
+[structure.error]
+template_name = "Enter a template name"
+template_duplicate = "Duplicate template name: {name}"
+template_row = "Template \"{name}\": {error}"
+template_missing = "The default template does not exist"
+folder_name = "Invalid folder name: {name}"
+too_deep = "Subfolders can be at most {max} levels deep: {path}"
+too_many = "At most {max} subfolders are allowed"
+unrouted = "No destination folder is set for this file. Check the folder structure and try again: {file}"
+bad_request = "Invalid folder structure value: {value}"
+not_ready = "Capture information has not been read. Files cannot be sorted by camera or type"

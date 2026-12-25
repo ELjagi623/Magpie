@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4c8dff"/>
+      <stop offset="1" stop-color="#1c4fc9"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c8dff"/>
+      <stop offset="1" stop-color="#2fd0b5"/>
+    </linearGradient>
+    <clipPath id="frame"><rect x="16" y="16" width="480" height="480" rx="108"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#bg)"/>
+    <!-- 头和上身 -->
+    <path fill="#12161f" d="M300 190
+      C290 112 214 74 146 104
+      C86 132 70 196 86 254
+      C100 310 66 392 16 440
+      L16 496 L330 496
+      C344 420 326 356 296 316
+      C306 290 312 262 310 236 Z"/>
+    <!-- 白胸 -->
+    <path fill="#ffffff" d="M294 320
+      C330 368 344 424 330 496
+      L140 496
+      C150 420 206 344 294 320 Z"/>
+    <!-- 翅膀和肩部白斑 -->
+    <path fill="url(#sheen)" d="M120 306 C190 326 216 410 196 496 L16 496 L16 468 C66 420 96 366 120 306 Z"/>
+    <path fill="#ffffff" d="M126 340 C164 362 172 420 142 470 C118 428 114 384 126 340 Z"/>
+    <!-- 下喙（在照片后面） -->
+    <path fill="#2a3244" d="M298 240 L392 268 C372 292 332 288 300 274 Z"/>
+    <!-- 眼睛 -->
+    <circle cx="232" cy="182" r="30" fill="#ffffff"/>
+    <circle cx="240" cy="182" r="17" fill="#12161f"/>
+    <circle cx="247" cy="175" r="5" fill="#ffffff"/>
+    <!-- 衔着的照片 -->
+    <g transform="rotate(14 404 322)">
+      <rect x="338" y="246" width="136" height="156" rx="10" fill="#ffffff" stroke="#12161f" stroke-width="7"/>
+      <rect x="350" y="258" width="112" height="108" rx="4" fill="#7cc0ff"/>
+      <circle cx="432" cy="286" r="15" fill="#ffc53d"/>
+      <path d="M350 366 L390 312 L418 346 L434 332 L462 366 Z" fill="#12a594"/>
+    </g>
+    <!-- 上喙压住照片左上角 -->
+    <path fill="#12161f" d="M290 160 C356 170 412 214 434 268 Q436 280 424 274 C390 254 346 248 300 246 Z"/>
+  </g>
+</svg>

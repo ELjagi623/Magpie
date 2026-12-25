@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magpie</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 界面 v2（第二轮 P13，docs/ui-design-v2.md）：栏目切换 → 侧栏 → 主区，日志在整窗最底部。 -->
+  <div class="app">
+    <nav class="rail" data-i18n-label="nav.label">
+      <button id="nav-copy" class="rail-btn" type="button" aria-current="page">
+        <span data-icon="sd" aria-hidden="true"></span><span class="rail-text" data-i18n="nav.copy"></span>
+        <span id="nav-copy-badge" class="rail-badge hidden" data-i18n-label="task.badge">!</span>
+      </button>
+      <button id="nav-cull" class="rail-btn" type="button" aria-current="false">
+        <span data-icon="grid" aria-hidden="true"></span><span class="rail-text" data-i18n="nav.cull"></span>
+      </button>
+      <span class="flex"></span>
+      <button id="btn-settings" class="rail-btn" type="button"><span data-icon="sliders" aria-hidden="true"></span><span class="rail-text" data-i18n="sidebar.settings"></span></button>
+      <span id="version" class="rail-ver num"></span>
+    </nav>
+
+    <div id="view-copy" class="view">
+    <aside class="sidebar">
+      <div class="sb-head">
+        <span data-i18n="sidebar.cards"></span>
+        <span id="card-count" class="sb-count num"></span>
+      </div>
+      <div id="card-list" class="card-list"></div>
+      <div id="card-empty" class="card-empty">
+        <span class="card-empty-icon" data-icon="sd" aria-hidden="true"></span>
+        <span class="card-empty-title" data-i18n="sidebar.empty.title"></span>
+        <span class="card-empty-sub"><span class="pulse" aria-hidden="true"></span><span data-i18n="sidebar.empty.detecting"></span></span>
+      </div>
+      <button id="btn-add-manual" class="sb-link" type="button"><span data-icon="plus" aria-hidden="true"></span><span data-i18n="sidebar.add_manual"></span></button>
+
+      <div class="sb-spacer"></div>
+
+      <div id="index-bar" class="index-bar hidden" role="status">
+        <span id="index-text" class="index-text"></span>
+        <span class="index-track" aria-hidden="true"><span></span></span>
+        <span class="index-actions">
+          <button id="index-cancel" class="btn small hidden" type="button" data-i18n="index.cancel"></button>
+          <button id="index-resume" class="btn small hidden" type="button" data-i18n="index.resume"></button>
+        </span>
+      </div>
+
+      <div class="root-box">
+        <span class="root-label" data-i18n="sidebar.root"></span>
+        <div class="root-row">
+          <span class="root-icon" data-icon="drive" aria-hidden="true"></span>
+          <span class="root-texts">
+            <span id="root-name" class="root-name hidden"></span>
+            <span id="root-path" class="mono root-path"></span>
+          </span>
+          <button id="btn-root-menu" class="icon-btn root-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-label="storage.menu.open"><span data-icon="chevron" aria-hidden="true"></span></button>
+        </div>
+        <span id="root-state" class="root-state" role="status"></span>
+        <div id="root-menu" class="root-menu hidden" role="menu">
+          <div id="root-menu-list" class="root-menu-list"></div>
+          <button id="btn-change-root" class="root-menu-item root-menu-other" type="button" role="menuitem" data-i18n="storage.menu.other"></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-head">
+        <div class="head-texts">
+          <div class="head-line">
+            <h1 id="main-title">Magpie</h1>
+            <span id="main-chip" class="chip hidden"></span>
+            <span id="main-weak" class="chip warn hidden" data-i18n="card.weak.badge"></span>
+          </div>
+          <p id="main-sub" class="head-sub hidden"></p>
+        </div>
+        <button id="btn-card-clear" class="btn small danger-outline hidden" type="button" data-i18n="clear.open"></button>
+      </header>
+
+      <span id="copy-notice-slot" class="hidden"></span>
+      <div class="notice-wrap">
+        <div id="notice" class="notice hidden" role="status">
+          <span id="notice-icon" class="notice-icon" aria-hidden="true"></span>
+          <span id="notice-text" class="notice-text"></span>
+          <button id="notice-close" class="notice-close" type="button" data-i18n="notice.close"></button>
+        </div>
+      </div>
+
+      <div id="copy-stage" class="copy-stage">
+      <div id="setup-view" class="setup-view">
+      <div class="scroll">
+        <!-- 没有卡：主区里一张居中的大卡片（侧栏里也有同样的提示）。 -->
+        <section id="copy-empty" class="panel copy-empty hidden">
+          <span class="copy-empty-icon" data-icon="sd" aria-hidden="true"></span>
+          <span class="copy-empty-title" data-i18n="sidebar.empty.title"></span>
+          <span class="card-empty-sub"><span class="pulse" aria-hidden="true"></span><span data-i18n="sidebar.empty.detecting"></span></span>
+          <button id="copy-empty-add" class="btn" type="button"><span data-icon="plus" aria-hidden="true"></span><span data-i18n="sidebar.add_manual"></span></button>
+        </section>
+
+        <section id="card-info" class="panel card-info collapsed hidden">
+          <div class="panel-bar">
+            <h2 class="panel-title" data-i18n="card.info.title"></h2>
+            <span id="card-info-summary" class="card-info-summary ellipsis"></span>
+            <button id="card-info-toggle" class="link-btn info-toggle" type="button" aria-expanded="false" aria-controls="card-details"><span class="info-toggle-text" data-i18n="card.info.more"></span><span data-icon="chevron" aria-hidden="true"></span></button>
+          </div>
+          <div id="weak-box" class="warn-box weak-box hidden">
+            <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><span><b id="weak-title"></b> <span id="weak-detail"></span></span></p>
+          </div>
+          <dl id="card-details" class="details"></dl>
+        </section>
+
+        <section id="class-box" class="panel hidden">
+          <h2 class="panel-title"><span class="step" aria-hidden="true">1</span><span data-i18n="class.title"></span></h2>
+          <p id="class-status" class="scan-summary" role="status"></p>
+          <div id="class-incomplete" class="warn-box class-incomplete hidden">
+            <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><span><b data-i18n="class.incomplete_title"></b></span></p>
+            <ul id="class-reasons" class="class-reasons"></ul>
+          </div>
+          <div id="class-stack" class="class-stack hidden" aria-hidden="true"></div>
+          <div id="class-list" class="class-list"></div>
+          <div class="verify-bar">
+            <button id="btn-verify" class="btn small" type="button" data-i18n="verify.button"></button>
+            <button id="btn-verify-cancel" class="btn small hidden" type="button" data-i18n="verify.cancel"></button>
+            <span id="verify-status" class="reason ellipsis" role="status"></span>
+          </div>
+          <ul id="verify-failures" class="failures verify-failures"></ul>
+        </section>
+
+        <section id="scope-box" class="panel scope-box hidden">
+          <div class="panel-bar wrap">
+            <h2 class="panel-title"><span class="step" aria-hidden="true">2</span><span data-i18n="scope.group"></span></h2>
+            <div class="segmented" role="radiogroup" data-i18n-label="scope.group">
+              <label class="seg"><input type="radio" name="scope" value="new_only" checked><span data-i18n="scope.new_only"></span></label>
+              <label class="seg"><input type="radio" name="scope" value="all"><span data-i18n="scope.all"></span></label>
+            </div>
+          </div>
+          <p id="scope-summary" class="scope-summary" role="status"></p>
+          <div id="scope-dates" class="scope-dates hidden">
+            <div class="dates-head">
+              <h3 id="scope-dates-title" class="group-section" data-i18n="scope.dates.title"></h3>
+              <span class="flex"></span>
+              <button id="dates-today" class="btn small" type="button" data-i18n="scope.dates.today"></button>
+              <button id="dates-latest" class="btn small" type="button" data-i18n="scope.dates.latest"></button>
+              <button id="dates-all" class="btn small" type="button" data-i18n="scope.dates.all"></button>
+            </div>
+            <ul id="scope-date-list" class="date-list" aria-labelledby="scope-dates-title"></ul>
+            <p id="scope-dates-note" class="unknown-note hidden"></p>
+          </div>
+          <label id="scope-suspect-row" class="check hidden"><input type="checkbox" id="scope-suspect"><span id="scope-suspect-text"></span></label>
+          <ul id="scope-suspect-why" class="scope-why hidden"></ul>
+          <label id="scope-culled-row" class="check hidden"><input type="checkbox" id="scope-culled"><span id="scope-culled-text"></span></label>
+          <div id="scope-gone-box" class="warn-box hidden">
+            <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><span><b id="scope-gone-title"></b> <span data-i18n="scope.gone_note"></span></span></p>
+            <label class="check"><input type="checkbox" id="scope-gone"><span id="scope-gone-text"></span></label>
+          </div>
+          <p id="scope-left" class="unknown-note hidden"></p>
+          <div id="scan-box" class="scan-box hidden">
+            <p id="scan-summary" class="scan-summary"></p>
+            <div id="unknown-box" class="warn-box unknown-box hidden">
+              <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><b id="unknown-title"></b></p>
+              <ul id="unknown-list" class="file-list"></ul>
+              <div class="segmented" role="radiogroup" data-i18n-label="scan.unknown.group">
+                <label class="seg"><input type="radio" name="unknown" value="copy" checked><span data-i18n="scan.unknown.copy"></span></label>
+                <label class="seg"><input type="radio" name="unknown" value="skip"><span data-i18n="scan.unknown.skip"></span></label>
+              </div>
+            </div>
+            <details id="scan-excluded" class="excluded hidden">
+              <summary id="scan-excluded-title"></summary>
+              <ul id="scan-excluded-list" class="file-list"></ul>
+            </details>
+          </div>
+        </section>
+
+        <section id="form" class="panel">
+          <div class="panel-bar wrap">
+            <h2 class="panel-title"><span class="step" aria-hidden="true">3</span><span data-i18n="mode.title"></span></h2>
+            <div class="segmented mode-switch" role="radiogroup" data-i18n-label="mode.group">
+              <label class="seg"><input type="radio" name="copy-mode" value="single" checked><span data-i18n="mode.single"></span></label>
+              <label class="seg"><input type="radio" name="copy-mode" value="multi"><span data-i18n="mode.multi"></span></label>
+            </div>
+          </div>
+          <fieldset id="grouping-box" class="grouping hidden">
+            <div class="group-status-line">
+              <span id="group-status" role="status"></span>
+              <span class="flex"></span>
+              <button id="group-cancel" class="btn small hidden" type="button" data-i18n="group.cancel"></button>
+              <button id="group-reanalyze" class="btn small hidden" type="button" data-i18n="group.reanalyze"></button>
+            </div>
+            <div id="group-body" class="hidden">
+              <div class="tz-row">
+                <label for="tz-select" data-i18n="group.tz.label"></label>
+                <select id="tz-select" class="select"></select>
+                <span id="tz-note" class="reason"></span>
+              </div>
+              <h3 class="group-section" data-i18n="group.cameras"></h3>
+              <ul id="camera-list" class="camera-list"></ul>
+              <p id="group-totals" class="group-totals num"></p>
+              <!-- 时间未知会阻止开始：放在分组列表上面先处理。 -->
+              <div id="loose-box" class="warn-box loose-box hidden">
+                <h3 id="loose-title" class="group-section"></h3>
+                <ul id="loose-list" class="shot-list"></ul>
+                <div class="move-bar">
+                  <button id="loose-all" class="btn small" type="button" data-i18n="group.unknown.select_all"></button>
+                  <span data-i18n="group.move.label"></span>
+                  <select id="loose-target" class="select move-target"></select>
+                  <button id="loose-apply" class="btn small" type="button" data-i18n="group.move.apply"></button>
+                </div>
+              </div>
+              <div id="group-list" class="group-list"></div>
+              <div class="actions">
+                <button id="group-merge" class="btn small" type="button" data-i18n="group.merge" disabled></button>
+                <button id="group-reset" class="btn small" type="button" data-i18n="group.reset"></button>
+              </div>
+            </div>
+          </fieldset>
+          <!-- 项目文件夹里面怎么放：两种方式共用（structure.js）。 -->
+          <fieldset id="structure-box" class="structure">
+            <div class="structure-line">
+              <label for="structure-choice" data-i18n="structure.label"></label>
+              <select id="structure-choice" class="select"></select>
+              <span id="structure-note" class="reason ellipsis" role="status"></span>
+              <button id="structure-edit" class="btn small hidden" type="button" data-i18n="structure.edit"></button>
+            </div>
+            <ul id="structure-summary" class="structure-summary hidden" data-i18n-label="structure.label"></ul>
+          </fieldset>
+        </section>
+      </div>
+
+      <!-- 底部操作区：目标路径与「开始拷贝」永远贴在主区底部，不随表单滚动（首屏可达，设计 2.2）。 -->
+      <section id="copy-dock" class="copy-dock" data-i18n-label="dock.label">
+        <div id="single-fields" class="dock-fields">
+          <div class="dock-row">
+            <div class="dock-field grow">
+              <label class="dock-label" for="project" data-i18n="form.project"></label>
+              <input id="project" type="text" data-i18n-placeholder="form.project_placeholder" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="dock-field">
+              <label class="dock-label" for="date" data-i18n="form.date"></label>
+              <div class="row">
+                <input id="date" type="date">
+                <button id="btn-today" class="btn" type="button" data-i18n="form.today"></button>
+              </div>
+            </div>
+          </div>
+          <p id="date-note" class="date-note hidden"></p>
+          <div class="dock-dest">
+            <span class="dock-label" data-i18n="form.target"></span>
+            <span id="preview" class="mono preview">—</span>
+          </div>
+        </div>
+        <p id="dock-summary" class="dock-summary num hidden"></p>
+        <div id="exists-box" class="exists hidden">
+          <p class="exists-text">
+            <span data-icon="warn" aria-hidden="true"></span>
+            <span><b data-i18n="exists.title"></b><span data-i18n="exists.note"></span></span>
+          </p>
+          <div class="segmented" role="radiogroup" data-i18n-label="exists.group">
+            <label class="seg"><input type="radio" name="exists" value="append"><span data-i18n="exists.append"></span></label>
+            <label class="seg"><input type="radio" name="exists" value="rename"><span data-i18n="exists.rename"></span></label>
+          </div>
+        </div>
+        <div class="start-row">
+          <!-- 不能开始时：原因 + 就地解决它的操作（start-guide.js）。 -->
+          <div id="start-guide" class="start-guide">
+            <span id="start-hint" class="hint" role="status" tabindex="-1"></span>
+            <div id="start-actions" class="start-actions hidden"></div>
+          </div>
+          <button id="btn-start" class="btn primary large" type="button" aria-describedby="start-hint" disabled data-i18n="start.button"></button>
+        </div>
+      </section>
+      </div>
+
+      <!-- 任务专注视图（拷贝、清卡）：盖住步骤区和底部操作区，只讲这一个任务；结束后结果也在这里（copying.js）。 -->
+      <section id="job-view" class="job-view hidden" data-i18n-label="job.label">
+        <div id="job-surface" class="job-surface" aria-hidden="true"></div>
+        <div id="job-scroll" class="job-scroll">
+          <div id="progress-box" class="activity hidden">
+            <div class="act-head">
+              <span id="progress-dot" class="act-dot" aria-hidden="true"></span>
+              <h2 id="progress-title" tabindex="-1" aria-live="polite"></h2>
+              <span class="flex"></span>
+              <span id="progress-no-cancel" class="act-no-cancel hidden" data-i18n="clear.no_cancel"></span>
+            </div>
+            <p id="progress-note" class="act-note hidden" data-i18n="clear.progress_note"></p>
+            <div id="progress-stats" class="act-body">
+              <div class="act-big">
+                <span id="progress-pct" class="act-pct num"></span>
+                <span id="progress-files" class="act-files num"></span>
+              </div>
+              <div class="bar"><div id="bar-fill"></div></div>
+              <div id="phase-steps" class="steps" aria-hidden="true">
+                <span data-phase="scanning" data-i18n="progress.step.scanning"></span>
+                <span data-phase="copying" data-i18n="progress.step.copying"></span>
+                <span data-phase="verifying" data-i18n="progress.step.verifying"></span>
+                <span data-phase="finishing" data-i18n="progress.step.finishing"></span>
+              </div>
+              <div class="act-grid">
+                <div class="stat"><span id="st-bytes-label" class="stat-label"></span><span id="st-bytes" class="stat-value num">—</span></div>
+                <div class="stat"><span class="stat-label" data-i18n="progress.speed"></span><span id="st-speed" class="stat-value num">—</span></div>
+                <div class="stat"><span class="stat-label" data-i18n="progress.eta"></span><span id="st-eta" class="stat-value num">—</span></div>
+                <div class="stat"><span class="stat-label" data-i18n="progress.elapsed"></span><span id="st-elapsed" class="stat-value num">—</span></div>
+                <div class="stat"><span class="stat-label" data-i18n="progress.failed"></span><span id="st-failed" class="stat-value num">0</span></div>
+              </div>
+            </div>
+            <dl id="job-paths" class="job-paths">
+              <dt data-i18n="job.from"></dt>
+              <dd id="job-from"></dd>
+              <dt data-i18n="job.to"></dt>
+              <dd><ul id="job-targets" class="job-targets"></ul></dd>
+              <dt data-i18n="progress.current_file"></dt>
+              <dd class="job-file">
+                <span id="progress-file" class="job-path mono"></span>
+                <span class="job-arrow" data-icon="arrow-down" aria-hidden="true"></span>
+                <span id="progress-dest" class="job-path mono"></span>
+              </dd>
+            </dl>
+          </div>
+
+          <div id="result-box" class="result hidden" aria-live="polite">
+            <div class="res-head">
+              <span id="result-icon" class="res-icon" aria-hidden="true"></span>
+              <h2 id="result-title"></h2>
+            </div>
+            <div id="result-summary" class="res-summary"></div>
+            <div id="result-folders" class="result-folders hidden"></div>
+            <ul id="result-failures" class="failures"></ul>
+            <p id="retry-note" class="date-note hidden" data-i18n="result.retry_changed"></p>
+            <details id="result-excluded" class="excluded hidden">
+              <summary id="result-excluded-title"></summary>
+              <ul id="result-excluded-list" class="file-list"></ul>
+            </details>
+          </div>
+        </div>
+        <!-- 按钮固定在底部，窗口再小也看得到。 -->
+        <div id="job-actions" class="job-dock hidden">
+          <span id="job-hint" class="job-hint"></span>
+          <button id="btn-pause" class="btn large" type="button"></button>
+          <button id="btn-cancel" class="btn large danger-outline" type="button" data-i18n="progress.cancel"></button>
+        </div>
+        <div id="result-actions" class="job-dock res-actions hidden">
+          <button id="btn-retry" class="btn primary hidden" type="button" data-i18n="result.retry"></button>
+          <button id="btn-clear" class="btn danger-outline hidden" type="button" data-i18n="result.clear"></button>
+          <button id="btn-eject" class="btn primary hidden" type="button"><span data-icon="eject" aria-hidden="true"></span><span data-i18n="result.eject"></span></button>
+          <span class="flex"></span>
+          <button id="btn-open-folder" class="btn hidden" type="button" data-i18n="result.open_folder"></button>
+          <button id="btn-manifest" class="btn hidden" type="button" data-i18n="result.manifest"></button>
+          <button id="btn-new" class="btn" type="button" data-i18n="result.done"></button>
+        </div>
+      </section>
+      </div>
+    </main>
+    </div>
+
+    <div id="view-cull" class="view hidden">
+      <aside class="cull-side">
+        <div class="cull-root root-box">
+          <span class="root-label" data-i18n="cull.root.label"></span>
+          <div class="root-row">
+            <span class="root-icon" data-icon="drive" aria-hidden="true"></span>
+            <span class="root-texts">
+              <span id="cull-root-name" class="root-name hidden"></span>
+              <span id="cull-root-path" class="mono root-path"></span>
+            </span>
+            <button id="cull-root-button" class="icon-btn root-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-label="storage.menu.open"><span data-icon="chevron" aria-hidden="true"></span></button>
+          </div>
+          <span id="cull-root-note" class="cull-root-note" role="status"></span>
+          <div id="cull-root-menu" class="root-menu cull-root-menu hidden" role="menu">
+            <div id="cull-root-menu-list" class="root-menu-list"></div>
+            <button id="cull-root-follow" class="root-menu-item root-menu-other" type="button" role="menuitem" data-i18n="cull.root.follow"></button>
+            <button id="cull-root-other" class="root-menu-item root-menu-other" type="button" role="menuitem" data-i18n="storage.menu.other"></button>
+          </div>
+        </div>
+        <div class="tree-head">
+          <span class="root-label" data-i18n="cull.tree.title"></span>
+          <label class="check cull-sub"><input type="checkbox" id="cull-include-sub" checked><span data-i18n="cull.include_sub"></span></label>
+        </div>
+        <div id="cull-tree" class="cull-tree" role="tree" data-i18n-label="cull.tree.label"></div>
+      </aside>
+
+      <main class="cull-main">
+        <header class="cull-head">
+          <span id="cull-path" class="cull-path ellipsis"></span>
+          <span id="cull-count" class="cull-count num"></span>
+          <span class="flex"></span>
+          <button id="cull-sync" class="btn small" type="button"><span data-icon="sync" aria-hidden="true"></span><span data-i18n="sync.button"></span></button>
+          <button id="cull-delete" class="btn small" type="button"><span data-icon="trash" aria-hidden="true"></span><span data-i18n="delete.button"></span></button>
+        </header>
+        <div class="cull-tools">
+          <div id="cull-views" class="cull-views" role="group" data-i18n-label="cull.view.label">
+            <button type="button" class="view-btn" data-view="grid" aria-pressed="true" data-i18n-label="cull.view.grid"><span data-icon="grid" aria-hidden="true"></span></button>
+            <button type="button" class="view-btn" data-view="list" aria-pressed="false" data-i18n-label="cull.view.list"><span data-icon="list" aria-hidden="true"></span></button>
+            <button type="button" class="view-btn" data-view="loupe" aria-pressed="false" data-i18n-label="cull.view.loupe"><span data-icon="loupe" aria-hidden="true"></span></button>
+          </div>
+          <select id="cull-sort" class="select cull-sort" data-i18n-label="cull.sort.label"></select>
+          <button id="cull-sort-dir" class="icon-btn sort-dir" type="button" data-i18n-label="cull.sort.direction"><span class="sort-icon" aria-hidden="true"></span></button>
+          <input id="cull-size" class="cull-size" type="range" min="96" max="384" step="8" value="168" data-i18n-label="cull.size">
+          <span class="flex"></span>
+          <button id="cull-filter-toggle" class="btn small toggle" type="button" aria-pressed="false" data-i18n-label="cull.filter.button"><span data-icon="filter" aria-hidden="true"></span><span class="tool-text" data-i18n="cull.filter.button"></span></button>
+          <button id="cull-info-toggle" class="btn small toggle" type="button" aria-pressed="false" data-i18n-label="cull.info.button"><span data-icon="info" aria-hidden="true"></span><span class="tool-text" data-i18n="cull.info.button"></span></button>
+          <button id="cull-focus-toggle" class="btn small toggle" type="button" aria-pressed="false" data-i18n-label="focus.button"><span data-icon="focus" aria-hidden="true"></span><span class="tool-text" data-i18n="focus.button"></span></button>
+        </div>
+        <div id="cull-filter-banner" class="cull-filter-banner hidden" role="status">
+          <span data-icon="filter" aria-hidden="true"></span>
+          <span id="cull-filter-text" class="ellipsis"></span>
+          <button id="cull-filter-clear" class="btn small" type="button" data-i18n="cull.filter.clear"></button>
+        </div>
+        <div id="cull-notice-slot"></div>
+        <div class="cull-body">
+          <div id="cull-center" class="cull-center" data-view="grid">
+            <div id="cull-loupe" class="cull-loupe hidden">
+              <div id="loupe-stage" class="loupe-stage"></div>
+              <p id="loupe-caption" class="loupe-caption ellipsis"></p>
+            </div>
+            <div id="cull-list-head" class="cull-list-head hidden">
+              <div id="cull-list-row" class="cull-list-row"></div>
+            </div>
+            <div class="cull-grid-wrap">
+              <div id="cull-grid" class="cull-grid" data-layout="grid" tabindex="0" role="listbox" aria-multiselectable="true" data-i18n-label="cull.grid.label">
+                <div id="cull-canvas" class="cull-canvas"></div>
+              </div>
+              <p id="cull-message" class="cull-message hidden" role="status"></p>
+            </div>
+          </div>
+          <aside id="cull-panels" class="cull-panels hidden">
+            <section id="cull-info-panel" class="cull-panel cull-info hidden">
+              <h3 data-i18n="cull.info.title"></h3>
+              <p id="cull-info-empty" class="panel-empty hidden"></p>
+              <dl id="cull-info-list"></dl>
+            </section>
+            <section id="cull-focus-panel" class="cull-panel cull-focus hidden" aria-labelledby="focus-title">
+              <div class="panel-bar">
+                <h3 id="focus-title" data-i18n="focus.title"></h3>
+                <span class="tag-experimental" data-i18n="focus.experimental"></span>
+              </div>
+              <p class="focus-note" data-i18n="focus.note"></p>
+              <h4 data-i18n="focus.scope"></h4>
+              <div class="focus-scope" role="radiogroup" data-i18n-label="focus.scope">
+                <label class="check"><input type="radio" name="focus-scope" value="folder" checked><span data-i18n="focus.scope.folder"></span></label>
+                <label class="check"><input type="radio" name="focus-scope" value="filtered"><span data-i18n="focus.scope.filtered"></span></label>
+                <label class="check"><input type="radio" name="focus-scope" value="selected"><span data-i18n="focus.scope.selected"></span></label>
+              </div>
+              <select id="focus-kinds" class="select focus-kinds" data-i18n-label="focus.kinds">
+                <option value="all" data-i18n="focus.kinds.all"></option>
+                <option value="jpeg" data-i18n="focus.kinds.jpeg"></option>
+                <option value="raw" data-i18n="focus.kinds.raw"></option>
+              </select>
+              <label class="check"><input type="checkbox" id="focus-force"><span data-i18n="focus.force"></span></label>
+              <div class="focus-run">
+                <button id="focus-start" class="btn small primary" type="button" data-i18n="focus.start"></button>
+                <button id="focus-cancel" class="btn small hidden" type="button" data-i18n="focus.cancel"></button>
+              </div>
+              <div id="focus-progress" class="focus-progress hidden" role="status">
+                <span class="task-progress"><span id="focus-fill"></span></span>
+                <span id="focus-progress-text" class="num"></span>
+              </div>
+              <h4><span data-i18n="focus.strictness"></span> <span id="focus-strictness-value" class="num"></span></h4>
+              <div id="focus-levels" class="focus-levels" role="group" data-i18n-label="focus.strictness">
+                <button type="button" class="btn small" data-level="0" aria-pressed="false" data-i18n="focus.level.loose"></button>
+                <button type="button" class="btn small" data-level="50" aria-pressed="true" data-i18n="focus.level.standard"></button>
+                <button type="button" class="btn small" data-level="100" aria-pressed="false" data-i18n="focus.level.strict"></button>
+              </div>
+              <input id="focus-strictness" class="focus-strictness" type="range" min="0" max="100" step="1" value="50" data-i18n-label="focus.strictness">
+              <ul id="focus-counts" class="count-list">
+                <li data-count="soft"><span data-i18n="focus.count.soft"></span><b class="num">0</b></li>
+                <li data-count="unsure"><span data-i18n="focus.count.unsure"></span><b class="num">0</b></li>
+                <li data-count="sharp"><span data-i18n="focus.count.sharp"></span><b class="num">0</b></li>
+                <li data-count="none"><span data-i18n="focus.count.none"></span><b class="num">0</b></li>
+                <li data-count="kept"><span data-i18n="focus.count.kept"></span><b class="num">0</b></li>
+              </ul>
+              <p class="focus-note" data-i18n="focus.keep_hint"></p>
+              <button id="focus-review" class="btn small toggle" type="button" aria-pressed="false"></button>
+              <button id="focus-delete" class="btn small danger" type="button"></button>
+              <p id="focus-keep-error" class="refused hidden"></p>
+            </section>
+            <section id="cull-filter-panel" class="cull-panel cull-filter hidden">
+              <div class="panel-bar">
+                <h3 data-i18n="cull.filter.title"></h3>
+                <button id="cull-filter-reset" class="link-btn" type="button" data-i18n="cull.filter.clear"></button>
+              </div>
+              <div id="cull-facets" class="cull-facets"></div>
+            </section>
+          </aside>
+        </div>
+        <footer class="cull-foot">
+          <span id="cull-selection" class="cull-selection num"></span>
+          <span id="cull-mark-status" class="mark-status" role="status"></span>
+          <p id="cull-banner" class="cull-banner hidden" role="status"></p>
+          <span class="flex"></span>
+          <div id="task-bar" class="task-bar" data-status="idle" role="status">
+            <span id="task-error-badge" class="task-error-badge hidden" aria-hidden="true">!</span>
+            <span id="task-title" class="task-title"></span>
+            <span id="task-progress" class="task-progress hidden"><span id="task-fill"></span></span>
+            <span id="task-percent" class="num"></span>
+            <span id="task-detail" class="task-detail ellipsis"></span>
+            <button id="task-view" class="link-btn hidden" type="button" data-i18n="task.view"></button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <footer id="log-panel" class="log-panel collapsed">
+    <div id="log-resizer" class="log-resizer" aria-hidden="true"></div>
+    <div class="log-head">
+      <button id="log-toggle" class="log-toggle" type="button" aria-expanded="false" aria-controls="log">
+        <span data-icon="chevron" aria-hidden="true"></span><span data-i18n="log.title"></span>
+      </button>
+      <span id="log-count" class="log-count num"></span>
+      <span id="log-warn" class="log-unseen warn hidden"></span>
+      <span id="log-error" class="log-unseen error hidden"></span>
+      <span id="log-last" class="log-last mono"></span>
+      <label class="switch-label" for="log-follow" data-i18n="log.follow"></label>
+      <input id="log-follow" class="switch" type="checkbox" checked>
+    </div>
+    <div id="log" class="log mono" role="log"></div>
+  </footer>
+
+  <div id="viewer" class="viewer hidden" tabindex="-1" role="dialog" aria-modal="true" data-i18n-label="viewer.label">
+    <div id="viewer-stage" class="viewer-stage"></div>
+    <video id="viewer-video" class="viewer-video hidden" autoplay playsinline></video>
+    <div id="viewer-video-bar" class="viewer-video-bar hidden">
+      <div id="viewer-video-track" class="viewer-video-track"><span id="viewer-video-fill"></span></div>
+      <span id="viewer-video-time" class="num"></span>
+    </div>
+    <div class="viewer-top">
+      <span id="viewer-name" class="viewer-name ellipsis"></span>
+      <span id="viewer-position" class="num"></span>
+      <span id="viewer-rating" class="viewer-rating"></span>
+      <span id="viewer-label" class="viewer-label"></span>
+      <span id="viewer-mark-status" class="mark-status" role="status"></span>
+      <span id="viewer-focus" class="viewer-focus"></span>
+      <span class="flex"></span>
+      <span id="viewer-zoom" class="viewer-zoom num"></span>
+      <span id="viewer-capture" class="viewer-capture num ellipsis"></span>
+    </div>
+    <div id="viewer-message" class="viewer-message hidden" role="alert">
+      <p id="viewer-message-text"></p>
+      <button id="viewer-open-external" class="btn primary hidden" type="button" data-i18n="viewer.open_external"></button>
+    </div>
+    <p id="viewer-note" class="viewer-note hidden" role="status"></p>
+    <p id="viewer-hint" class="viewer-hint"></p>
+  </div>
+
+  <!-- 取消拷贝：打开时拷贝先暂停，点「继续」会恢复到打开前的状态。 -->
+  <div id="cancel-modal" class="modal hidden">
+    <div class="sheet narrow" role="alertdialog" aria-modal="true" aria-labelledby="cancel-title" aria-describedby="cancel-text cancel-detail">
+      <div class="sheet-head"><h2><span data-icon="warn" class="head-icon warn" aria-hidden="true"></span><span id="cancel-title" data-i18n="cancel.title"></span></h2></div>
+      <div class="sheet-body">
+        <p id="cancel-text" class="strong-text" role="status"></p>
+        <p id="cancel-earlier" class="clear-desc hidden"></p>
+        <p id="cancel-detail" class="clear-desc" data-i18n="cancel.detail"></p>
+      </div>
+      <div class="sheet-actions">
+        <button id="cancel-back" class="btn" type="button"></button>
+        <button id="cancel-confirm" class="btn danger" type="button" disabled></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mark-menu" class="mark-menu hidden" role="menu"></div>
+
+  <div id="mark-dng" class="modal hidden">
+    <div class="sheet narrow" role="alertdialog" aria-modal="true" aria-labelledby="mark-dng-title" aria-describedby="mark-dng-text">
+      <div class="sheet-head"><h2><span data-icon="warn" class="head-icon warn" aria-hidden="true"></span><span id="mark-dng-title" data-i18n="mark.dng.title"></span></h2></div>
+      <div class="sheet-body">
+        <p id="mark-dng-text" class="strong-text"></p>
+        <p class="clear-desc" data-i18n="mark.dng.detail"></p>
+      </div>
+      <div class="sheet-actions mark-dng-actions">
+        <button id="mark-dng-cancel" class="btn" type="button" data-i18n="mark.dng.cancel"></button>
+        <span class="flex"></span>
+        <button id="mark-dng-deny" class="btn" type="button" data-i18n="mark.dng.deny"></button>
+        <button id="mark-dng-allow" class="btn primary" type="button" data-i18n="mark.dng.allow"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="del-modal" class="modal hidden">
+    <div class="sheet clear-sheet" role="alertdialog" aria-modal="true" aria-labelledby="del-title" aria-describedby="del-summary">
+      <div class="sheet-head"><h2><span data-icon="trash" class="head-icon" aria-hidden="true"></span><span id="del-title" data-i18n="delete.title"></span></h2></div>
+      <div class="sheet-body">
+        <p id="del-summary" class="strong-text" role="status"></p>
+        <p id="del-refused" class="refused hidden"></p>
+        <label id="del-pairs-row" class="check hidden"><input type="checkbox" id="del-pairs"><span id="del-pairs-label"></span></label>
+        <p id="del-sidecars" class="clear-desc hidden"></p>
+        <p id="del-ignored" class="clear-desc hidden"></p>
+        <p id="del-focus" class="clear-desc hidden"></p>
+        <button id="del-list-toggle" class="link-btn hidden" type="button"></button>
+        <ul id="del-list" class="del-list hidden"></ul>
+        <div id="del-result" class="hidden">
+          <p id="del-result-note" class="clear-desc"></p>
+          <ul id="del-result-list" class="failures"></ul>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button id="del-cancel" class="btn" type="button"></button>
+        <span class="flex"></span>
+        <button id="del-confirm" class="btn danger" type="button" disabled></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sync-modal" class="modal hidden">
+    <div class="sheet clear-sheet" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+      <div class="sheet-head"><h2><span data-icon="sync" class="head-icon" aria-hidden="true"></span><span id="sync-title" data-i18n="sync.title"></span></h2></div>
+      <div class="sheet-body">
+        <div class="segmented full" role="radiogroup" data-i18n-label="sync.direction">
+          <label class="seg"><input type="radio" name="sync-direction" value="jpeg_to_raw" checked><span data-i18n="sync.direction.jpeg_to_raw"></span></label>
+          <label class="seg"><input type="radio" name="sync-direction" value="raw_to_jpeg"><span data-i18n="sync.direction.raw_to_jpeg"></span></label>
+        </div>
+        <div class="sync-scopes" role="radiogroup" data-i18n-label="sync.scope">
+          <label class="check"><input type="radio" name="sync-scope" value="selected"><span data-i18n="sync.scope.selected"></span></label>
+          <label class="check"><input type="radio" name="sync-scope" value="filtered"><span data-i18n="sync.scope.filtered"></span></label>
+          <label class="check"><input type="radio" name="sync-scope" value="folder"><span data-i18n="sync.scope.folder"></span></label>
+          <label id="sync-include-sub-row" class="check"><input type="checkbox" id="sync-include-sub"><span data-i18n="cull.include_sub"></span></label>
+        </div>
+        <p id="sync-status" class="clear-desc" role="status"></p>
+        <div id="sync-result" class="hidden">
+          <ul id="sync-counts" class="count-list table"></ul>
+          <div id="sync-conflicts" class="warn-box hidden">
+            <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><span data-i18n="sync.conflicts.note"></span></p>
+            <label class="check"><input type="checkbox" id="sync-overwrite-all"><span data-i18n="sync.overwrite_all"></span></label>
+            <ul id="sync-conflict-list" class="sync-list"></ul>
+          </div>
+          <details id="sync-will" class="hidden"><summary data-i18n="sync.list.will"></summary><ul id="sync-will-list" class="sync-list"></ul></details>
+          <details id="sync-unpaired" class="hidden"><summary data-i18n="sync.list.unpaired"></summary><ul id="sync-unpaired-list" class="sync-list"></ul></details>
+          <details id="sync-locked" class="hidden"><summary data-i18n="sync.list.locked"></summary><ul id="sync-locked-list" class="sync-list"></ul></details>
+        </div>
+        <p class="clear-desc" data-i18n="sync.note"></p>
+      </div>
+      <div class="sheet-actions">
+        <button id="sync-cancel" class="btn" type="button" data-i18n="delete.cancel"></button>
+        <span class="flex"></span>
+        <button id="sync-confirm" class="btn primary" type="button" disabled></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="first-run" class="modal hidden">
+    <div class="sheet narrow welcome" role="dialog" aria-modal="true" aria-labelledby="first-run-title">
+      <span class="welcome-icon" data-icon="folder" aria-hidden="true"></span>
+      <h2 id="first-run-title" data-i18n="first_run.title"></h2>
+      <p><span data-i18n="first_run.text1"></span><br><span data-i18n="first_run.text2"></span></p>
+      <p id="first-run-error" class="error-text"></p>
+      <button id="btn-first-root" class="btn primary block" type="button" data-i18n="first_run.choose"></button>
+    </div>
+  </div>
+
+  <div id="settings" class="modal settings-modal hidden">
+    <div class="sheet wide settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="sheet-bar">
+        <h2 id="settings-title" data-i18n="settings.title"></h2>
+        <span class="flex"></span>
+        <span class="sheet-bar-note" data-i18n="settings.saved_hint"></span>
+      </div>
+      <div class="settings-body">
+      <nav id="set-nav" class="set-nav" data-i18n-label="settings.title">
+        <button type="button" class="set-nav-item" data-target="general" data-i18n="settings.nav.general"></button>
+        <button type="button" class="set-nav-item" data-target="storage" data-i18n="settings.nav.storage"></button>
+        <button type="button" class="set-nav-item" data-target="copying" data-i18n="settings.nav.copying"></button>
+        <button type="button" class="set-nav-item" data-target="rules" data-i18n="settings.nav.rules"></button>
+        <button type="button" class="set-nav-item" data-target="known" data-i18n="settings.nav.known"></button>
+        <button type="button" class="set-nav-item" data-target="culling" data-i18n="settings.nav.culling"></button>
+        <button type="button" class="set-nav-item" data-target="records" data-i18n="settings.nav.records"></button>
+      </nav>
+      <div class="sheet-scroll">
+        <section class="group" data-section="general">
+          <h3 class="group-title"><label for="set-language" data-i18n="settings.language.title"></label></h3>
+          <div class="group-box pad">
+            <!-- 选项名是各语言的自称，不随界面语言变；「中文」用字符引用写，免得被当成漏翻的文字。 -->
+            <select id="set-language" class="select">
+              <option value="en" lang="en">English</option>
+              <option value="zh" lang="zh-CN">&#20013;&#25991;</option>
+            </select>
+            <p id="set-language-error" class="error-text" role="alert"></p>
+          </div>
+        </section>
+
+        <section class="group" data-section="storage">
+          <h3 class="group-title" data-i18n="settings.root.title"></h3>
+          <div class="group-box root-line">
+            <span data-icon="folder" aria-hidden="true"></span>
+            <span id="set-root" class="mono"></span>
+            <button id="set-root-btn" class="btn small" type="button" data-i18n="settings.root.change"></button>
+          </div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title" data-i18n="storage.settings.title"></h3>
+          <div class="group-box pad">
+            <ul id="set-presets" class="preset-list"></ul>
+            <p id="set-presets-empty" class="reason hidden" data-i18n="storage.settings.empty"></p>
+            <div class="preset-add">
+              <input id="set-preset-name" type="text" maxlength="60" data-i18n-placeholder="storage.settings.name_placeholder" data-i18n-label="storage.settings.name">
+              <button id="set-preset-add" class="btn small" type="button" data-i18n="storage.settings.add"></button>
+            </div>
+            <p id="set-preset-error" class="error-text"></p>
+          </div>
+        </section>
+
+        <section class="group" data-section="copying">
+          <h3 class="group-title"><span data-i18n="settings.layout.title"></span> <span class="group-note" data-i18n="settings.layout.note"></span></h3>
+          <div class="group-box">
+            <div id="set-structure" role="radiogroup" data-i18n-label="settings.layout.title"></div>
+            <div class="group-actions">
+              <button id="set-template-add" class="link-btn" type="button" data-i18n="structure.template.add"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title"><label for="set-hash" data-i18n="settings.hash.title"></label></h3>
+          <div class="group-box pad">
+            <select id="set-hash" class="select">
+              <option value="blake3" data-i18n="settings.hash.blake3"></option>
+              <option value="xxh3" data-i18n="settings.hash.xxh3"></option>
+              <option value="sha256" data-i18n="settings.hash.sha256"></option>
+            </select>
+          </div>
+        </section>
+
+        <section class="group" data-section="rules">
+          <h3 class="group-title"><span data-i18n="settings.rules.title"></span> <span class="group-note" data-i18n="settings.rules.note"></span></h3>
+          <div class="group-box">
+            <table class="set-table rules-table">
+              <thead><tr><th data-i18n="settings.rules.enabled"></th><th data-i18n="settings.rules.name"></th><th data-i18n="settings.rules.path"></th><th><span class="sr-only" data-i18n="settings.actions"></span></th></tr></thead>
+              <tbody id="set-rules"></tbody>
+            </table>
+            <div class="group-actions">
+              <button id="set-rule-add" class="link-btn" type="button" data-i18n="settings.rules.add"></button>
+              <button id="set-rule-reset" class="link-btn" type="button" data-i18n="settings.rules.reset"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="group" data-section="known">
+          <h3 class="group-title"><span data-i18n="settings.known.title"></span> <span class="group-note" data-i18n="settings.known.note"></span></h3>
+          <div class="group-box">
+            <table class="set-table known-table">
+              <thead><tr><th data-i18n="settings.known.label"></th><th data-i18n="settings.known.serial"></th><th data-i18n="settings.known.added"></th><th><span class="sr-only" data-i18n="settings.actions"></span></th></tr></thead>
+              <tbody id="set-known"></tbody>
+            </table>
+            <p id="set-known-empty" class="group-empty" data-i18n="settings.known.empty"></p>
+          </div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title"><span data-i18n="settings.management.title"></span> <span class="group-note" data-i18n="settings.management.note"></span></h3>
+          <div class="group-box">
+            <table class="set-table mgmt-table">
+              <thead><tr><th data-i18n="settings.management.enabled"></th><th data-i18n="settings.management.pattern"></th><th data-i18n="settings.management.reason"></th><th></th></tr></thead>
+              <tbody id="set-mgmt"></tbody>
+            </table>
+            <div class="group-actions">
+              <button id="set-mgmt-add" class="link-btn" type="button" data-i18n="settings.management.add"></button>
+              <button id="set-mgmt-reset" class="link-btn" type="button" data-i18n="settings.management.reset"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="group" data-section="culling">
+          <h3 class="group-title"><label for="set-dng" data-i18n="settings.dng.title"></label> <span class="group-note" data-i18n="settings.dng.note"></span></h3>
+          <div class="group-box pad">
+            <select id="set-dng" class="select">
+              <option value="ask" data-i18n="settings.dng.ask"></option>
+              <option value="allow" data-i18n="settings.dng.allow"></option>
+              <option value="deny" data-i18n="settings.dng.deny"></option>
+            </select>
+          </div>
+        </section>
+
+        <section class="group">
+          <h3 class="group-title"><span data-i18n="cull.cache.title"></span></h3>
+          <div class="group-box pad">
+            <p id="set-cache-usage" class="num"></p>
+            <p id="set-cache-path" class="mono cache-path"></p>
+            <div class="cache-row">
+              <label for="set-cache-limit" data-i18n="cull.cache.limit"></label>
+              <input id="set-cache-limit" type="number" min="50" max="102400" step="50">
+              <button id="set-cache-apply" class="btn small" type="button" data-i18n="cull.cache.apply"></button>
+              <span class="flex"></span>
+              <button id="set-cache-clear" class="btn small" type="button" data-i18n="cull.cache.clear"></button>
+            </div>
+            <p id="set-cache-error" class="error-text"></p>
+          </div>
+        </section>
+
+        <section class="group" data-section="records">
+          <h3 class="group-title"><span data-i18n="settings.records.title"></span></h3>
+          <div class="group-box">
+            <ul id="set-sessions" class="session-list"></ul>
+            <p id="set-sessions-empty" class="group-empty hidden" data-i18n="settings.records.empty"></p>
+          </div>
+        </section>
+
+        <p id="set-error" class="form-error"></p>
+      </div>
+      </div>
+      <div class="sheet-foot">
+        <button id="set-cancel" class="btn" type="button" data-i18n="settings.cancel"></button>
+        <button id="set-save" class="btn primary" type="button" data-i18n="settings.save"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="clear-modal" class="modal hidden">
+    <div class="sheet clear-sheet" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+      <div class="sheet-head">
+        <h2><span id="clear-title" data-i18n="clear.title"></span> <span id="clear-card-name" class="head-sub-text"></span></h2>
+      </div>
+      <div class="sheet-body">
+        <div class="segmented full" role="radiogroup" data-i18n-label="clear.mode.group">
+          <label class="seg"><input type="radio" name="clear-mode" value="delete" checked><span data-i18n="clear.mode.delete"></span></label>
+          <label class="seg"><input type="radio" name="clear-mode" value="format"><span data-i18n="clear.mode.format"></span></label>
+        </div>
+        <p id="clear-desc-delete" class="clear-desc" data-i18n="clear.desc.delete"></p>
+        <p id="clear-desc-format" class="clear-desc hidden" data-i18n="clear.desc.format"></p>
+        <p id="clear-checking" class="clear-desc hidden" data-i18n="clear.checking"></p>
+        <p id="clear-refused" class="refused"></p>
+        <p id="clear-final" class="final-warning"></p>
+        <div id="clear-breakdown" class="clear-breakdown hidden">
+          <div class="count-table">
+            <p id="clear-count-title" class="clear-count-title"></p>
+            <p id="clear-kept-title" class="clear-count-title"></p>
+            <ul id="clear-kept-list" class="count-list"></ul>
+          </div>
+        </div>
+        <div id="clear-unbacked" class="warn-box hidden">
+          <label class="check"><input type="checkbox" id="clear-unbacked-ack"><span id="clear-unbacked-label"></span></label>
+        </div>
+        <div id="clear-culled" class="warn-box hidden">
+          <label class="check"><input type="checkbox" id="clear-culled-check"><span id="clear-culled-label"></span></label>
+          <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><span id="clear-culled-note"></span></p>
+        </div>
+        <div id="clear-warn" class="warn-box hidden">
+          <p class="warn-line"><span data-icon="warn" aria-hidden="true"></span><span id="clear-warn-text"></span></p>
+          <label class="check"><input type="checkbox" id="clear-ack"> <span data-i18n="clear.ack"></span></label>
+        </div>
+        <div id="clear-verify" class="clear-verify hidden">
+          <p id="clear-verify-text" class="clear-desc" role="status"></p>
+          <div id="clear-verify-track" class="bar thin hidden"><div id="clear-verify-fill"></div></div>
+          <div class="clear-verify-actions">
+            <button id="clear-verify-cancel" class="btn small hidden" type="button" data-i18n="verify.cancel"></button>
+            <button id="clear-verify-run" class="btn small hidden" type="button"></button>
+          </div>
+        </div>
+        <details id="clear-more" class="excluded clear-more hidden">
+          <summary data-i18n="clear.more"></summary>
+          <dl id="clear-details" class="details compact"></dl>
+          <ul id="clear-count-list" class="count-list table plain"></ul>
+          <p id="clear-weak" class="clear-desc small-note hidden"></p>
+          <p id="clear-management" class="clear-desc small-note"></p>
+          <div id="clear-unconfirmed" class="unconfirmed hidden">
+            <p id="clear-unconfirmed-title" class="clear-desc"></p>
+            <ul id="clear-unconfirmed-list" class="failures"></ul>
+          </div>
+          <ul id="clear-verify-failures" class="failures"></ul>
+        </details>
+      </div>
+      <div class="sheet-actions">
+        <span id="clear-foot-note" class="sheet-foot-note ellipsis"></span>
+        <button id="clear-cancel" class="btn" type="button" data-i18n="clear.cancel"></button>
+        <button id="clear-confirm" class="btn danger" type="button" disabled></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文件夹结构的全屏编辑器（structure.js、nodegraph.js）：第 3 步和设置里的模板共用。盖在设置页上面。 -->
+  <div id="flow-editor" class="modal flow-editor hidden" role="dialog" aria-modal="true" data-i18n-label="structure.label">
+    <header class="flow-bar">
+      <button id="flow-back" class="btn" type="button" aria-describedby="flow-back-note"><span data-icon="back" aria-hidden="true"></span><span data-i18n="structure.editor.back"></span></button>
+      <span id="flow-back-note" class="flow-note"></span>
+      <div id="flow-template" class="flow-fields">
+        <label for="flow-name" data-i18n="structure.template.name"></label>
+        <input id="flow-name" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+        <label for="flow-camera" data-i18n="structure.template.cameras"></label>
+        <select id="flow-camera" class="select">
+          <option value="none" data-i18n="structure.template.camera_none"></option>
+          <option value="outer" data-i18n="structure.template.camera_outer"></option>
+          <option value="inner" data-i18n="structure.template.camera_inner"></option>
+        </select>
+      </div>
+      <div id="flow-copy" class="flow-fields">
+        <label for="flow-choice" data-i18n="structure.label"></label>
+        <select id="flow-choice" class="select"></select>
+        <label id="flow-date-row" class="check"><input type="checkbox" id="flow-date"><span data-i18n="structure.split_date"></span></label>
+      </div>
+      <span class="flex"></span>
+      <button id="flow-undo" class="btn" type="button" title="Ctrl+Z"><span data-icon="undo" aria-hidden="true"></span><span data-i18n="structure.editor.undo"></span></button>
+      <button id="flow-tidy" class="btn" type="button"><span data-icon="grid" aria-hidden="true"></span><span data-i18n="structure.editor.tidy"></span></button>
+    </header>
+    <p id="flow-error" class="flow-error hidden" role="alert"></p>
+    <div id="flow-graph" role="group" data-i18n-label="structure.label"></div>
+    <footer class="flow-foot">
+      <span id="flow-hint" class="flow-hint" role="status"></span>
+      <span id="flow-pair" class="flow-pair hidden" data-i18n="structure.template.pair_note"></span>
+      <span class="flow-legend" aria-hidden="true">
+        <span><svg viewBox="0 0 30 10"><path class="write" d="M0 5h22M21 0l8 5-8 5z"/></svg><span data-i18n="structure.editor.legend_write"></span></span>
+        <span><svg viewBox="0 0 30 10"><path class="tree" d="M0 5h30"/></svg><span data-i18n="structure.editor.legend_tree"></span></span>
+      </span>
+    </footer>
+  </div>
+
+  <script src="locales/zh.js"></script>
+  <script src="locales/en.js"></script>
+  <script src="i18n.js"></script>
+  <script src="api.js"></script>
+  <script src="grouping.js"></script>
+  <script src="structure-rules.js"></script>
+  <script src="graph-layout.js"></script>
+  <script src="nodegraph.js"></script>
+  <script src="structure.js"></script>
+  <script src="backup.js"></script>
+  <script src="scope.js"></script>
+  <script src="clearing.js"></script>
+  <script src="storage.js"></script>
+  <script src="sort.js"></script>
+  <script src="filter.js"></script>
+  <script src="focus-rules.js"></script>
+  <script src="mark-rules.js"></script>
+  <script src="grid.js"></script>
+  <script src="marks.js"></script>
+  <script src="tidy.js"></script>
+  <script src="focus.js"></script>
+  <script src="viewer.js"></script>
+  <script src="cull-view.js"></script>
+  <script src="keys.js"></script>
+  <script src="cull.js"></script>
+  <script src="taskbar.js"></script>
+  <script src="copying.js"></script>
+  <script src="start-guide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+# Magpie 后端文案（中文）。键名同时在 en.toml 中出现，占位符一一对应。
+# 只使用 [表] 和 键 = "单行文字" 两种写法（scripts/i18n-lint.mjs 会核对）。
+
+[card.weak]
+zero_serial = "卷序列号为 0000-0000"
+duplicate_serial = "与另一已连接磁盘的序列号相同"
+ambiguous_known = "匹配到多张已登记的卡"
+
+[card.log]
+weak = "{root} 没有唯一序列号（{reason}），可能与其他卡混淆；拷贝、续传和清卡时将额外核对卡内文件"
+session_ended = "卡会话 {session} 已结束（{root}），本次会话的清卡依据已失效"
+
+[timezone]
+invalid = "时区格式无效：{value}（示例：+08:00）"
+system = "系统时区"
+offset_too_large = "时间校正值超出范围（最大约 100 年）"
+no_camera = "该卡上没有此相机的文件"
+
+[timezone.log]
+set = "显示时区：{value}，已重新分组"
+offset = "相机时间校正：{camera} → {minutes} 分钟"
+
+[capture]
+unsupported = "该文件类型不支持读取拍摄时间"
+bad_header = "文件格式无法识别（文件损坏或扩展名不符）"
+no_time = "文件中没有拍摄时间"
+read_error = "读取文件失败"
+
+[analyze.log]
+start = "开始读取拍摄信息：{root}（{count} 个文件）"
+done = "拍摄信息读取完成：{count} 个文件，{timed} 个含拍摄时间"
+read_failed = "无法读取拍摄信息：{file}：{error}"
+failed = "无法读取拍摄信息：{error}"
+cancelled = "已取消读取拍摄信息"
+
+[analyze]
+not_ready = "拍摄时间尚未读取完成"
+card_gone = "未找到该素材卡，可能已移除"
+internal = "读取拍摄信息时发生内部错误"
+
+[grouping.error]
+no_group = "该分组已不存在"
+no_shot = "要移动的文件已不存在"
+no_selection = "未选择文件"
+merge_needs_two = "请至少选择两个分组"
+shot_not_in_group = "拆分位置不在该分组中"
+split_at_start = "不能在第一个文件之前拆分"
+timed_unassign = "有拍摄时间的文件只能移到分组或设为不拷贝"
+
+[grouping.problem]
+count_mismatch = "分组文件数（{counted}）与卡内文件数（{total}）不一致，请重新读取"
+unassigned = "{count} 个拍摄时间未知的文件未指定分组"
+name_empty = "第 {number} 组未填写项目名称"
+name_invalid = "第 {number} 组的项目名称无效：仅含非法字符或过长"
+date_missing = "第 {number} 组未选择日期"
+duplicate_folder = "两个分组使用相同的文件夹「{folder}」，请改名或合并"
+nothing_selected = "没有要拷贝的分组"
+
+[grouping.start]
+no_root = "未设置存储位置"
+card_changed = "卡内文件已变化（{file}），请重新读取并核对分组"
+stale = "分组已变化，请核对后重新开始"
+target_exists = "目标文件夹已存在，请选择追加或修改名称：{folders}"
+log = "拷贝到 {count} 个文件夹（显示时区 {timezone}）"
+log_folder = "  {folder}：{files} 个文件{append}"
+log_append = "，追加到现有文件夹"
+
+[fixture]
+not_empty = "虚拟卡文件夹必须为空：{path}"
+
+[cli.dev]
+marked = "写入目标：{path}（有改动：{changed}）"
+card_made = "已生成带拍摄时间的虚拟卡：{path}（{count} 个素材文件）"
+library_made = "已生成性能测试用的历史库：{path}（{count} 个文件）"
+focus_samples = "已生成失焦筛查用的合成照片：{path}（{count} 张）"
+
+[config]
+presets_removed = "已移除 {count} 个无效的存储位置预设"
+root_choice_cleared = "{field} 指向的预设或路径无效，已清除，请重新选择存储位置"
+exclude_names_rejected = "已拒绝 exclude_names 中的 {names}：不是已知的操作系统文件。如需排除其他文件，请使用相机管理文件规则"
+timezone_fixed = "display_timezone = {value} 无效，已改为系统时区"
+corrections_removed = "已移除 {count} 条无效的相机时间校正"
+language_fixed = "不支持 language = {value}，已恢复为 {fallback}"
+
+[import]
+manifest_saved = "校验清单已保存：{path}"
+manifest_name_taken = "会话 {id} 没有可用的校验清单文件名"
+manifest_unreadable = "无法解析校验清单 {path}：{error}"
+quarantine_mismatch = "隔离副本与原文件不一致，已保留原文件"
+card_content_changed = "{root} 的内容在拷贝过程中发生变化（{detail}）。该卡没有唯一序列号，可能已更换，拷贝已中止。请插回原卡后重试"
+detail_missing = "卡内文件 {file} 已不存在"
+detail_changed = "卡内文件 {file} 的大小或修改时间已变化"
+detail_media = "系统报告介质已更换"
+detail_session = "素材卡已移除或更换"
+weak_resume_check = "该卡没有唯一序列号，续传前重新读取 {count} 个卡内文件（{size}）进行核对"
+weak_resume_mismatch = "续传记录与卡内文件不一致，按新文件拷贝，不覆盖已有文件：{file}"
+
+[clear.culled]
+no_local_copy = "没有本地副本，清除后无法恢复。"
+
+[clear.refused]
+ack_required = "系统将该卡识别为本地磁盘，请先勾选确认项"
+card_gone = "未找到该素材卡，可能已移除"
+session_ended = "素材卡已移除或更换，此前的拷贝和核实结果已失效。请重新拷贝或核实"
+content_mismatch = "卡内文件与校验记录不一致，素材卡可能已更换（{file}）。未清除任何内容"
+sample_unreadable = "无法读取卡内文件进行核对（{file}：{error}）。未清除任何内容"
+weak_local_disk = "系统将 {root} 识别为本地磁盘，且没有唯一序列号，无法排除为硬盘。请在相机中格式化"
+scan_failed = "无法读取卡内文件列表：{error}"
+copy_incomplete = "最近一次拷贝未完成，请重新拷贝"
+nothing_confirmed = "卡上没有已确认备份的素材"
+changed_since_preview = "卡内文件或备份数量已变化，未清除任何内容。请重新确认"
+unbacked_ack_required = "部分素材未确认备份，请先勾选确认项"
+
+[clear.unconfirmed]
+added = "本次未拷贝、未核实"
+changed = "确认后已改动"
+missing = "已不在卡上"
+item = "{file}（{kind}）"
+list = "文件：{items}"
+list_more = "文件（前 {shown} 个，共 {total} 个）：{items}"
+separator = "；"
+local_gone = "本地副本已不存在或已改动"
+copy_failed = "拷贝或校验失败"
+new = "没有本地副本"
+suspect_unverified = "疑似有本地副本，内容未核实"
+suspect_differs = "本地有相似文件，内容不一致"
+not_verified = "有本地副本，本次未核实"
+verify_failed = "核实未通过"
+group_skipped = "分组时设为不拷贝"
+unknown_skipped = "未识别的文件，已设为不拷贝"
+culled = "选片时已删除，没有本地副本"
+
+[clear.skip]
+local_gone = "本地副本已不存在（{path}），已保留"
+local_changed = "本地副本已改动（{path}），已保留"
+local_unsure = "无法确认本地副本不在该卡上（{path}），已保留"
+culled_mismatch = "卡内文件与拷贝记录不一致或无法读取，已保留"
+
+[clear.log]
+fingerprint_failed = "格式化完成，但登记信息更新失败：{error}"
+refused = "清卡被拒绝：{reason}"
+confirmed = "用户确认清卡：{card}，方式「{mode}」，{count} 个文件"
+breakdown = "清除范围：本次拷贝 {copied} 个，此前备份并已核实 {verified} 个，选片时已删除 {culled} 个；保留 {kept} 个"
+sampling = "该卡没有唯一序列号，清除前重新读取 {count} 个卡内文件（{size}）进行核对"
+sampling_ok = "抽样核对通过"
+kept = "未确认备份，已保留：{file}"
+aborted = "清卡中止：已删除 {deleted} 个文件。原因：{reason}"
+ground_lost = "备份确认已失效：{file}：{reason}"
+unbacked = "用户确认：{count} 个未确认备份的素材文件（{size}）将随格式化清除"
+
+[cli]
+root_not_there_yet = "文件夹 {path} 不存在，请在拷贝前创建"
+data_dir = "数据目录：{path}"
+unknown_title = "未识别的文件 {count} 个（默认拷贝，使用 --skip-unknown 跳过）："
+excluded_title = "不拷贝 {count} 项："
+item = "  {file}：{reason}"
+more = "  另有 {count} 项未列出，详见校验清单"
+manifest = "校验清单：{path}"
+
+[config.management]
+invalid = "相机管理文件规则 `{pattern}` 无效：{why}"
+empty = "路径为空"
+not_relative = "必须为相对卡根目录的路径，以 / 分隔"
+bad_segment = "包含空路径段、. 或 .."
+too_broad = "匹配范围过大，路径段不能只含通配符"
+removed = "已移除 {count} 条无效的相机管理文件规则"
+row = "第 {row} 条相机管理文件规则：{error}"
+duplicate = "第 {row} 条相机管理文件规则 `{pattern}` 与前面重复"
+
+[import.log]
+journal_torn = "已忽略续传记录中 {count} 行无法解析的内容：{path}"
+excluded_total = "不拷贝 {count} 项："
+excluded = "不拷贝：{file}（{reason}，{code}）"
+excluded_more = "另有 {count} 项不拷贝，详见校验清单"
+group_renamed = "续传时原后缀已被占用，该组文件以新名称重新拷贝，原副本保留：{file}"
+suffix_used = "目标已有同名但内容不同的文件，该组文件统一添加后缀 _{suffix}（{base} → {target}）"
+
+[scan.log]
+done = "扫描完成：拷贝 {copy} 个文件（{size}），相机管理文件 {management} 个，系统文件 {system} 个，未识别的文件 {unknown} 个"
+system_skipped = "已跳过系统文件：{path}"
+symlink_skipped = "已跳过符号链接：{path}"
+
+[plan]
+no_target = "拷贝计划中没有可用的目标文件夹"
+bad_target = "拷贝计划中 {file} 的目标文件夹不存在"
+nothing_to_copy = "没有可拷贝的文件"
+
+[plan.log]
+unreviewed_copied = "未识别的文件不在已确认的列表中，按默认方式拷贝：{file}"
+
+[exclude]
+group_skipped = "分组时设为不拷贝"
+user_skipped = "未识别的文件，已设为不拷贝"
+
+[exclude.scope]
+backed_up = "已备份"
+suspect_unverified = "疑似已备份（内容未核实）"
+suspect_differs = "疑似已备份（内容不一致）"
+culled = "已备份，选片时已删除"
+copied_before = "曾拷贝，本地未找到"
+date = "不在所选拍摄日期内"
+
+[exclude.management]
+fuji_database = "富士相机数据文件"
+nikon_dsc = "尼康相机管理文件"
+dpof_misc = "打印指令等相机附属文件（DPOF）"
+sony_avf_info = "索尼 AVCHD 索引文件"
+canon_msc = "佳能相机管理文件"
+sony_settings = "索尼相机设置文件"
+custom = "自定义的相机管理文件规则"
+
+[exclude.system]
+os_item = "操作系统文件"
+symlink = "符号链接"
+
+[records]
+not_found = "未找到该次拷贝的校验清单：{id}"
+write_failed = "无法写入拷贝记录，已拷贝的文件不受影响，但此后将显示为疑似已备份：{error}"
+reveal_failed = "无法打开资源管理器：{error}"
+
+[scan.preview]
+card_gone = "未找到该素材卡，可能已移除"
+bad_policy = "未识别文件的处理方式无效：{value}"
+
+[library]
+read_only = "备份索引为只读，无法使用：{path}"
+not_open = "备份索引未打开"
+root_unreadable = "无法读取存储位置：{root}"
+
+[library.log]
+opened = "备份索引已打开：{root}（{files} 个文件，剩余 {pending} 个文件夹）"
+prepared = "备份索引建立完成：{root}（{files} 个文件）"
+reconciled = "备份索引更新完成：{root}（{files} 个文件）"
+cancelled = "备份索引建立已取消，已完成的部分将保留"
+user_cancel = "用户取消建立备份索引"
+user_resume = "用户继续建立备份索引"
+unavailable = "存储位置无法访问：{root}"
+list_failed = "无法读取文件夹：{path}：{error}"
+rebuilt = "备份索引需要重建：{path}（{reason}），原文件已重命名为 .bad"
+damaged_in_use = "索引文件已损坏"
+watch_failed = "无法监视存储位置的变化：{error}（下次启动时检查）"
+error = "备份索引出错：{error}"
+
+[class]
+unknown_category = "未知分类"
+not_ready = "该卡尚无对比结果"
+
+[class.log]
+records_unreadable = "无法读取拷贝和标记记录：{error}"
+read_failed = "对比时无法读取本地文件：{path}：{error}"
+index_error = "备份对比失败，所有文件均视为未备份：{error}"
+done = "备份对比完成：{root}：已备份 {backed}，疑似已备份 {suspect}，选片时已删除 {culled}，曾拷贝但本地未找到 {gone}，新素材 {fresh}（核对本地文件 {candidates} 个，读取 {bytes}，用时 {seconds} 秒）{partial}"
+partial = "；结果不完整：{reasons}"
+
+[class.category]
+backed_up = "已备份"
+suspect_unverified = "疑似已备份（内容未核实）"
+suspect_differs = "疑似已备份（内容不一致）"
+culled = "已备份，选片时已删除"
+copied_before = "曾拷贝，本地未找到"
+new = "新素材"
+
+[class.reason]
+backed_up_marked = "与本地副本仅标记不同，清卡前需核实"
+backed_up = "已拷贝并校验，本地副本未变化"
+no_record = "本地有匹配的文件，但没有拷贝记录，内容未核实"
+record_mismatch = "原本地副本已变化或不存在；本地另有匹配的文件，内容未核实"
+content_differs = "本地有名称、拍摄时间、相机和尺寸相同的文件，但内容不同"
+culled = "已拷贝并校验，选片时已删除"
+copied_before = "曾拷贝到该存储位置，但本地未找到，没有备份"
+new = "没有匹配的本地文件"
+unreadable = "无法读取卡内文件，视为未备份"
+verified = "本次已核实，内容一致"
+verify_differs = "核实未通过：本地文件与卡内文件内容不同"
+verify_failed = "核实未通过"
+local_changed = "本次核实后，本地文件已改动或不存在"
+
+[class.incomplete]
+no_root = "未设置存储位置，无法对比"
+preparing = "备份索引正在建立，部分已备份的文件可能显示为新素材"
+cancelled = "备份索引未完成，部分已备份的文件可能显示为新素材"
+root_unavailable = "存储位置不存在或无法访问，所有文件均视为未备份"
+index_error = "备份索引出错，所有文件均视为未备份"
+root_on_card = "存储位置在该素材卡上，所有文件均视为未备份"
+unreadable_dirs = "存储位置中有文件夹无法读取，其中的备份未参与对比"
+local_read_errors = "部分本地文件无法读取，未参与对比"
+card_read_errors = "部分卡内文件无法读取，视为未备份"
+records_error = "无法读取拷贝记录，所有文件均视为未备份"
+
+[copy]
+no_new_files = "没有需要拷贝的新素材，未创建文件夹"
+no_files_on_days = "所选拍摄日期内没有需要拷贝的素材，未创建文件夹"
+
+[copy.scope]
+unknown = "拷贝范围无效：{mode}"
+stale = "备份对比结果已变化，请核对后重新开始"
+not_ready = "备份对比尚未完成，请稍候或选择「全部素材」"
+no_dates = "请至少选择一个拍摄日期"
+dates_not_ready = "拍摄时间尚未读取完成，不能按日期选择"
+dates_stale = "拍摄日期已变化，请重新选择"
+
+[verify]
+session_ended = "核实期间素材卡已移除或更换，核实结果已失效"
+not_ready = "拍摄信息或备份对比尚未完成，请稍候"
+nothing = "没有需要核实的文件"
+
+[verify.failed]
+content_differs = "本地文件与卡内文件内容不同"
+no_candidate = "本地文件已不存在或大小不同"
+on_card = "匹配的文件在该素材卡上，不能作为备份"
+unidentifiable = "无法确认本地文件不在该素材卡上"
+local_unreadable = "无法读取本地文件"
+local_changed = "核实期间本地文件已变化"
+cached = "该位置不支持绕过系统缓存读取，无法核实"
+card_unreadable = "无法读取卡内文件"
+card_changed = "卡内文件在扫描后已变化"
+
+[verify.log]
+start = "开始核实备份：{count} 个文件（{size}）"
+done = "核实完成：通过 {ok} 个，未通过 {failed} 个；已读取素材卡 {card}，本地 {local}"
+failed = "核实未通过：{file}：{reason}"
+cancelled = "用户取消核实，已通过的结果保留"
+
+[app]
+thread_spawn = "无法启动后台任务：{error}"
+
+[app.busy]
+verify = "正在核实备份，请等待完成或取消"
+clear = "正在清卡"
+
+[localcopy]
+backing_unclear = "无法确定该虚拟磁盘所在的物理卷"
+
+[target]
+root_missing = "存储位置不存在：{path}。请检查磁盘连接或重新选择存储位置"
+
+[storage.reason]
+volume_absent = "未检测到该磁盘"
+other_volume = "该路径已指向另一磁盘"
+folder_missing = "文件夹不存在"
+no_identity = "磁盘没有唯一标识"
+identity_changed = "磁盘标识已变化（可能已格式化或更换）"
+redirected = "文件夹通过链接指向了另一磁盘"
+query_failed = "无法读取磁盘信息"
+
+[storage.refused]
+no_root = "未设置存储位置"
+not_connected = "存储位置「{name}」未连接：{reason}（{path}）。未写入任何内容"
+unconfirmed = "存储位置「{name}」无法确认：{reason}（{path}）。未写入任何内容，请重新选择存储位置"
+
+[storage.preset]
+name_empty = "预设名称不能为空"
+name_invalid = "预设名称不能超过 {max} 个字符或包含控制字符"
+folder_missing = "文件夹不存在：{path}"
+name_taken = "预设名称已存在：{name}"
+not_found = "预设不存在，可能已删除"
+not_selectable = "无法选择存储位置「{name}」：{reason}"
+
+[storage.log]
+selected = "存储位置已切换为「{name}」（{path}）"
+added = "已添加存储位置预设「{name}」（{path}）"
+renamed = "存储位置预设「{old}」已重命名为「{name}」"
+deleted = "已删除存储位置预设「{name}」"
+state = "存储位置「{name}」：{state}（{path}）"
+state_connected = "已连接"
+state_not_connected = "未连接"
+state_unconfirmed = "无法确认"
+
+[cull]
+not_a_folder = "文件夹不存在：{path}"
+bad_path = "文件夹路径无效"
+cannot_list = "无法打开文件夹：{path}（{error}）"
+stale_request = "已切换到其他文件夹"
+
+[viewer]
+cancelled = "已切换到其他文件"
+not_a_video = "该文件不是当前文件夹中的视频"
+file_gone = "文件已不存在"
+cannot_open = "无法打开文件：{error}"
+
+[thumb]
+empty = "空文件（0 字节）"
+unsupported = "不支持的文件类型"
+no_preview = "没有内嵌预览图"
+decode_failed = "无法解码图像（文件可能损坏）"
+read_failed = "读取失败"
+video_failed = "无法获取视频画面"
+too_large = "文件过大，未生成缩略图"
+
+[cull.log]
+root = "选片位置已改为「{name}」"
+follow = "选片位置已改为与拷卡存储位置一致"
+cache_cleared = "已清理缩略图缓存：{count} 个文件"
+
+[cull.cache]
+bad_limit = "缩略图缓存上限必须为 {low}–{high} MB"
+
+[writelock]
+job = "该位置正在拷贝或核实，完成前不能修改"
+card = "素材卡上的文件不能修改"
+card_unknown = "无法确认该位置是否在素材卡上，不能修改"
+
+[mark.error]
+readonly = "文件或所在位置为只读"
+in_use = "文件正被其他程序占用"
+access_denied = "没有权限修改该文件，或文件正被占用"
+gone = "文件或所在磁盘无法访问"
+disk_full = "磁盘空间不足"
+changed = "写入期间文件被其他程序修改，未写入标记"
+verify_failed = "写入后校验失败，已保留原内容"
+io = "读写文件失败"
+record_failed = "无法写入标记记录，文件未修改"
+unsupported = "该文件类型不支持标记"
+shared_sidecar = "存在同名的 RAW 文件，共用一个 .xmp，未写入标记"
+multiple_sidecars = "该 RAW 有多个同名的 .xmp，未写入标记"
+leftover = "无法清除上次写入的临时文件，请手动删除后重试"
+too_big = "文件过大，未写入标记"
+interrupted = "写入中断"
+dng_declined = "已设置为不标记 DNG，可在「设置」中更改"
+bad_request = "标记请求无效"
+folder_changed = "当前文件夹已切换，请重试"
+
+[mark.refused]
+not_jpeg = "文件内容不是 JPEG，未写入标记"
+truncated = "文件不完整，未写入标记"
+bad_segment = "无法解析文件结构，未写入标记"
+multiple_xmp = "文件包含多段 XMP，未写入标记"
+extended_without_standard = "XMP 结构不规范（仅有扩展部分），未写入标记"
+not_utf8 = "XMP 不是 UTF-8 编码，未写入标记"
+bad_xml = "无法解析 XMP，未写入标记"
+structure = "无法识别 XMP 结构，未写入标记"
+conflicting = "XMP 中同一属性的值不一致，未写入标记"
+complex_property = "XMP 中的星级或标签结构不受支持，未写入标记"
+read_only_packet = "XMP 声明为只读，未写入标记"
+too_large = "写入后 XMP 将超过 JPEG 的大小限制，未写入标记"
+after_mpf = "写入会破坏内嵌图像的索引，未写入标记"
+no_description = "XMP 中没有可写入的位置，未写入标记"
+bad_value = "标记包含 XMP 不支持的字符"
+self_check = "写入前自检未通过，未写入标记"
+
+[mark.log]
+closed_early = "窗口关闭时部分标记尚未保存"
+saved = "已写入标记：{path}"
+failed = "标记未写入：{path}：{reason}"
+cleaned = "已清除上次标记的临时文件：{path}"
+restored = "上次标记中断，已从备份恢复：{path}"
+backup_kept = "上次标记的备份文件与当前照片不一致，已保留：{path}"
+dng_choice = "DNG 标记方式已改为：{choice}"
+set_aside = "上次标记中断，当前文件不完整，已重命名为 {aside} 并从备份恢复：{path}"
+newer_kept = "保存标记时文件被其他程序修改，已保留该修改，标记未保存：{path}"
+
+[pair.none]
+no_partner = "没有同名文件"
+multiple = "有多个同名文件"
+time = "拍摄时间相差超过 1 秒"
+camera = "相机不一致"
+unreadable = "无法读取拍摄信息"
+not_ready = "拍摄信息尚未读取完成"
+
+[delete.refused]
+network = "网络位置不支持回收站，未删除任何文件（{detail}）"
+removable = "可移动磁盘不支持回收站，未删除任何文件（{detail}）"
+not_fixed = "该位置不是本地固定磁盘，未删除任何文件（{detail}）"
+unknown_volume = "无法确定文件所在的磁盘，未删除任何文件（{detail}）"
+bin_unavailable = "无法访问该磁盘的回收站，未删除任何文件：{detail}"
+bin_disabled = "该磁盘的回收站设置为直接删除，未删除任何文件（{detail}）。请在回收站属性中更改后重试"
+bin_unknown = "无法读取该磁盘的回收站设置，未删除任何文件（{detail}）。请打开回收站属性，点击「确定」后重试"
+over_capacity = "文件总大小超过回收站容量上限，未删除任何文件：{detail}。请分批删除或提高上限"
+would_purge = "回收站剩余空间不足，继续将永久删除其中的已有文件，未删除任何文件：{detail}。请清理回收站或提高上限"
+path = "部分文件的路径过长，或名称以点或空格结尾，回收站不支持，未删除任何文件（{detail}）"
+not_a_file = "所选项目包含非普通文件，未删除任何文件（{detail}）"
+log_failed = "无法写入删除记录，未删除任何文件（{detail}）"
+gone = "部分文件已不存在，未删除任何文件（{detail}）"
+folder_changed = "文件夹或其中的文件已变化，请重新选择"
+loading = "正在读取文件夹，请稍后重试"
+nothing = "所选文件中没有照片或视频"
+marks_pending = "正在保存标记，请稍后重试"
+changed_since_preview = "要删除的文件已变化，未删除任何文件。请重新确认"
+
+[delete.failed]
+gone = "文件已不存在"
+changed = "确认后文件已改动，未删除"
+in_use = "文件正被其他程序占用"
+access_denied = "没有权限删除"
+io = "删除失败"
+would_not_recycle = "系统无法将该文件移到回收站，未删除"
+unconfirmed = "文件已移除，但无法确认是否在回收站中，请检查回收站"
+
+[delete.kept]
+aborted = "删除已中止，该文件未处理"
+sidecar = "对应的 RAW 未删除，或仍被其他同名 RAW 使用"
+
+[delete.log]
+start = "正在移到回收站：{count} 个文件（{size}）"
+deleted = "已移到回收站：{path}"
+failed = "未删除：{path}：{reason}"
+kept = "已保留：{path}：{reason}"
+not_recorded = "无法读取 {path}，未记录为选片时已删除：{error}"
+log_failed = "无法写入删除记录，已停止删除：{error}"
+finished = "删除完成：移到回收站 {deleted} 个，失败 {failed} 个，保留 {kept} 个；记录为选片时已删除 {culled} 个"
+refused = "未删除任何文件：{reason}"
+
+[sync.refused]
+loading = "正在读取文件夹，请稍后重试"
+marks_pending = "正在保存标记，请稍后重试"
+changed_since_preview = "标记已变化，未同步。请重新确认"
+
+[sync.log]
+start = "正在同步标记（{direction}）：{count} 个文件"
+
+
+[focus.unsure]
+few_details = "画面细节不足"
+dark = "画面过暗"
+bright = "画面过亮"
+noisy = "噪点过多"
+too_small = "照片尺寸过小"
+preview_small = "RAW 内嵌预览图分辨率不足"
+no_preview = "RAW 没有可用的内嵌预览图"
+unreadable = "无法打开照片"
+
+[focus.error]
+read_failed = "无法读取文件（磁盘断开或文件被占用），未分析"
+unsupported = "不是照片，未分析"
+changed = "分析期间文件已变化，结果无效"
+
+[focus.refused]
+busy = "正在进行失焦筛查，请等待完成或取消"
+folder_changed = "当前文件夹已切换，请重试"
+bad_request = "请求无效"
+loading = "正在读取文件夹，请稍后重试"
+keep_unreadable = "无法读取保留标记（{error}），未删除任何文件"
+nothing = "当前严格程度下没有可删除的照片"
+changed_since_preview = "筛查结果或标记已变化，未删除任何文件。请重新确认"
+
+[focus.keep]
+failed = "保留标记未保存：{error}"
+
+[focus.log]
+start = "开始失焦筛查：{count} 张"
+finished = "失焦筛查完成：{done} 张，失败 {failed} 张，用时 {seconds} 秒"
+cancelled = "失焦筛查已取消：已分析 {done} / {total} 张"
+failed = "未分析：{path}：{reason}"
+kept = "已标记为保留：{count} 张"
+unkept = "已取消保留：{count} 张"
+delete = "删除疑似失焦的照片：{count} 张（严格程度 {strictness}）"
+
+[error]
+no_home_dir = "无法确定用户配置目录"
+io = "读写文件失败：{path}：{source}"
+config_parse = "配置文件格式错误：{path}：{message}"
+config_serialize = "配置序列化失败：{message}"
+invalid_config = "配置值无效：{message}"
+logging_init = "日志系统初始化失败：{message}"
+target_exists = "目标文件夹已存在：{path}。请选择追加或修改名称"
+destination_on_card = "目标路径 {dest} 位于源卡 {card} 上，不能拷贝"
+insufficient_space = "目标磁盘空间不足：需要 {needed}，可用 {available}"
+card_removed = "素材卡已移除或无法访问：{path}"
+card_swapped = "拷贝过程中 {root} 已更换为另一张卡（序列号 {expected} → {found}），拷贝已中止"
+destination_full = "目标磁盘空间已满：{path}。请释放空间后重试"
+destination_not_writable = "没有目标文件夹的写入权限：{path}"
+destination_removed = "目标磁盘已断开或目标文件夹已不存在：{path}"
+cancelled = "已取消"
+manifest = "校验清单处理失败：{message}"
+clear_refused = "无法清卡：{reason}"
+
+[clear.guard]
+not_verified = "最近一次拷贝有文件未通过校验，请重新拷贝"
+virtual_format = "文件夹来源不支持格式化"
+folder_missing = "文件夹不存在：{path}"
+folder_volume_query = "无法确定文件夹所在的磁盘：{error}"
+folder_on_system = "{path} 位于系统盘，不能清除"
+folder_overlap = "来源文件夹与目标文件夹重叠"
+list_volumes = "无法读取磁盘列表：{error}"
+card_removed = "{root} 已移除或无法访问"
+different_card = "{root} 已更换为另一张卡（{label}，{serial}）"
+system_disk = "{root} 是系统盘"
+pagefile = "{root} 包含系统页面文件，可能是系统使用的磁盘"
+drive_kind = "{root} 不是本地存储卡（类型 {kind}）"
+target_volume_query = "无法确定目标文件夹所在的磁盘：{error}"
+dest_on_card = "存储位置在该素材卡上"
+local_disk_warning = "系统将 {root} 识别为本地磁盘（总线 {bus}）。"
+local_disk_unregistered = "系统将 {root} 识别为本地磁盘。如为读卡器中的存储卡，请先使用「手动添加素材卡」登记"
+format_filesystem = "不支持格式化为 {fs}"
+fat32_too_large = "Windows 不支持将超过 32 GB 的卷格式化为 FAT32（该卡为 {size}）。请在相机中格式化"
+swapped_before_execute = "该盘符已更换为另一张卡"
+removed_before_execute = "素材卡已移除"
+wrong_plan_delete = "清卡方式不是「删除素材文件」"
+wrong_plan_format = "清卡方式不是「快速格式化」"
+different_content = "{root} 的内容与本次拷贝的素材卡不一致，可能已更换。请重新插卡后重试"
+
+[clear.delete]
+bad_path = "路径无效"
+gone = "已不存在"
+metadata_failed = "无法读取文件信息：{error}"
+not_a_file = "已不是普通文件"
+changed = "拷贝后已改动"
+read_only = "只读文件（可能已在相机中设置保护）"
+failed = "删除失败：{error}"
+
+[clear.run]
+delete_start = "开始清卡（删除素材文件）：{card}，{count} 个文件，{size}"
+skipped = "清卡跳过：{file}：{reason}"
+failed = "清卡失败：{file}：{reason}"
+delete_done = "清卡结束：删除 {deleted} 个文件（{size}），跳过 {skipped}，失败 {failed}"
+format_start = "开始快速格式化：{card}（{fs}，保留卷标「{label}」）"
+format_failed = "格式化失败：{error}"
+format_done = "格式化完成：新序列号 {serial}"
+format_done_fingerprint = "格式化完成：新序列号 {serial}，登记信息已更新"
+eject_folder = "文件夹来源无需弹出"
+eject_failed_log = "无法安全弹出：{root}：{error}"
+eject_failed = "无法安全弹出：{error}"
+ejected = "已安全弹出：{root}"
+
+[card.basis]
+known = "已登记的卡"
+manual = "手动指定"
+manual_once = "手动指定（仅本次）"
+
+[card.text]
+describe = "{root} 「{label}」 序列号 {serial} {fs} 容量 {total} 已用 {used}"
+virtual = "虚拟卡 {root}"
+basis_separator = "、"
+virtual_missing = "虚拟卡文件夹不存在：{path}"
+folder_missing = "文件夹不存在或无法访问：{path}"
+system_root = "{root} 是系统盘，不能作为素材卡"
+
+[card.event]
+removed = "素材卡已移除：{card}"
+inserted = "检测到素材卡：{card}（识别依据：{basis}）"
+
+[config.rule]
+dcim = "通用相机（DCIM）"
+sony_xavc = "索尼 XAVC S / HS 视频"
+avchd = "AVCHD 视频（索尼 / 松下等）"
+sony_xdcam = "索尼 XDCAM / FX 系列"
+canon_cinema = "佳能 Cinema EOS"
+
+[config.fix]
+schema_version = "配置版本 {found} 与当前版本 {current} 不一致，已按当前版本读取"
+poll_interval = "poll_interval_ms = {value} 超出范围 {min}–{max}，已恢复为 {default}"
+default_root = "default_root 无效（{error}），已清除，请重新选择存储位置"
+rules_removed = "已移除 {count} 条路径无效的识别规则"
+layout_default = "项目文件夹默认结构已改为「单一文件夹」，可在「设置」中更改"
+templates_removed = "已移除 {count} 个无效的文件夹结构模板"
+default_template = "默认的文件夹结构模板不存在，已清除"
+
+[config.check]
+poll_interval = "轮询间隔必须为 {min}–{max} 毫秒"
+rule_name_missing = "第 {row} 条识别规则缺少名称"
+rule_row = "第 {row} 条：{error}"
+rule_duplicate = "第 {row} 条识别规则的路径 `{path}` 与前面重复"
+root_not_absolute = "存储位置必须为绝对路径：{path}"
+rule_path = "识别规则路径 `{path}` {why}"
+rule_path_empty = "为空"
+rule_path_not_relative = "必须为相对卷根目录的路径"
+rule_path_bad_segment = "包含空路径段、`.` 或 `..`"
+
+[config.log]
+created = "已创建默认配置：{path}"
+fixed = "配置已修复：{fix}"
+loaded = "已读取配置：{path}"
+corrupt = "无法解析配置文件，已备份为 {backup} 并恢复默认配置。原因：{reason}"
+
+[config.file]
+title = "Magpie 配置文件"
+hint = "可以手动编辑；保存前请关闭软件。格式错误时软件会把本文件备份为 .broken-* 后使用默认配置。"
+
+[naming]
+empty_after_filter = "项目名称「{name}」仅含非法字符，请重新输入"
+too_long = "项目名称过长（最多 {max} 个字符）"
+bad_date = "日期格式无效：{date}（应为 年-月-日）"
+
+[target.log]
+append = "追加到现有文件夹：{path}"
+created = "已创建项目文件夹：{path}"
+
+[logging]
+file_failed = "无法写入日志文件（{dir}）：{error}"
+unknown_location = "未知位置"
+no_message = "（无信息）"
+panic = "程序内部错误（panic）：{payload}，位置 {location}"
+
+[diag]
+with_detail = "{hint}（{error}）"
+in_use = "文件正被其他程序占用"
+access_denied = "权限不足（拒绝访问）"
+read_error = "数据读取错误，存储卡可能有坏道或读卡器接触不良"
+not_ready = "设备未就绪或已断开"
+disk_full = "磁盘空间已满"
+path_too_long = "文件名或路径过长"
+not_found = "文件或文件夹不存在"
+permission_denied = "权限不足"
+
+[target.error]
+file_in_the_way = "目标位置已有同名文件：{path}"
+
+[discard]
+with_detail = "{reason}（{detail}）"
+already_finished = "拷贝已完成，不能取消"
+
+[discard.kept]
+destination_gone = "目标文件夹已不存在或磁盘已更换"
+changed = "拷贝后已改动"
+not_plain = "不是普通文件，或路径中包含链接"
+on_card = "位于素材卡上"
+unidentifiable = "无法确认是否为本次拷贝的文件"
+card_gone = "素材卡已移除或更换，无法确认原文件仍存在"
+original_differs = "卡内原文件已不存在或内容不一致"
+records_failed = "无法撤销拷贝记录"
+delete_failed = "删除失败"
+
+[discard.log]
+start = "正在删除本次拷贝的文件：{count} 个（{size}）"
+done = "取消完成：删除 {deleted} 个文件（{size}）和 {folders} 个空文件夹，保留 {kept} 个，{gone} 个已不存在"
+kept = "已保留：{path}：{reason}"
+journal_failed = "取消时无法写入续传记录：{error}"
+stopped_by = "取消期间拷贝因其他原因停止：{error}"
+
+[import.stage]
+open_source = "打开卡内文件"
+read_source = "读取卡内文件"
+read_dest = "读取目标文件"
+create_dirs = "创建目标文件夹"
+clean_tmp = "清理临时文件"
+promote = "重命名临时文件"
+create_tmp = "创建临时文件"
+write = "写入目标文件"
+set_mtime = "设置修改时间"
+flush = "写入磁盘"
+
+[import.run]
+start = "开始拷贝：{card} → {targets}（结构 {layout}，算法 {hash}）"
+resumed = "续传：跳过 {count} 个已拷贝的文件"
+copy_done = "拷贝完成：拷贝 {copied}，目标已存在 {identical}，续传跳过 {resumed}，失败 {failed}"
+verify_ok = "校验全部通过：{count} 个文件，{size}"
+verify_failed = "校验未通过：{failed} / {total} 个文件。重新拷贝该卡可重试"
+clean_tmp = "已清除上次中断的临时文件：{path}"
+space_unknown = "无法查询目标磁盘剩余空间，已跳过空间检查：{error}"
+space_check = "空间检查：需要 {needed}（文件共 {raw}，按 {cluster} 簇估算），目标磁盘可用 {free}"
+unknown = "未知"
+needed_with_margin = "{size}（含预留 {margin}）"
+cancelled = "用户取消拷贝，再次拷贝该卡可续传"
+paused = "拷贝已暂停"
+continued = "继续拷贝"
+cancel_discard = "用户取消拷贝，将删除本次拷贝的文件"
+file_failed = "拷贝失败：{file}：{reason}"
+no_free_name = "同名文件过多，{file} 没有可用的文件名"
+check_dest_failed = "无法检查目标位置：{error}"
+requarantined = "上次校验失败的文件已移至 {path}，正在重新拷贝：{file}"
+quarantine_failed = "无法移走上次校验失败的文件：{error}"
+identical = "目标已有相同文件，已跳过：{file}"
+unstable_read = "两次读取同一卡内文件的结果不一致，存储卡或读卡器可能存在故障"
+retry = "{file}：{error}；第 {attempt} 次失败，将重试（最多 {max} 次）"
+retried = "{error}（已重试 {max} 次）"
+retry_ok = "{file}：第 {attempt} 次读取成功"
+promote_retry = "重命名临时文件失败，正在重试：{path}：{error}"
+size_changed = "拷贝期间文件大小已变化（扫描时 {expected} 字节，实际 {actual} 字节）"
+cached_read = "目标磁盘不支持绕过缓存读取，校验可能读取系统缓存"
+stage_failed = "{stage}失败：{error}"
+stage_fatal = "{stage}失败，拷贝已中止：{error}"
+verify_start = "开始校验目标文件：{size}"
+dest_size_changed = "目标文件大小已变化（应为 {expected}，现为 {actual}）"
+dest_gone = "目标文件已不存在或无法访问：{error}"
+verify_size_mismatch = "校验失败：目标文件大小 {actual} 与源文件 {expected} 不一致"
+verify_hash_mismatch = "校验失败：目标文件与源文件内容不一致"
+while_verifying = "校验时{error}"
+verify_file_failed = "校验失败：{source} → {dest}：{reason}"
+card_swapped = "{root} 已更换为另一张卡：序列号 {expected} → {found}"
+card_removed = "素材卡已移除或无法访问：{root}（{error}）"
+
+[platform]
+target_exists = "目标已存在"
+eject_open_failed = "无法打开磁盘，请通过系统托盘安全删除：{error}"
+eject_in_use = "卡内文件正被其他程序占用，无法弹出：{error}"
+bad_drive_letter = "盘符无效"
+unsupported_fs = "不支持格式化为 {fs}"
+uac_cancelled = "管理员授权已取消，未格式化"
+format_swapped = "该盘符已更换为另一张卡，未格式化"
+format_failed = "格式化失败（退出码 {code}）：{detail}"
+path_missing = "路径及其上级目录均不存在：{path}"
+
+[cli.text]
+error = "错误：{error}"
+logging_failed = "初始化日志失败"
+started = "Magpie {version} 启动"
+config_load_failed = "读取配置失败"
+config_corrupt = "原配置文件已损坏，已备份到 {path}"
+config_save_failed = "保存配置失败"
+read_failed = "读取 {path}"
+root_set = "存储位置已设置：{old} → {new}"
+root_unset = "（未设置）"
+card_desc = "{root} 「{label}」 序列号 {serial}"
+remembered = "已登记素材卡：{card}"
+already_remembered = "该卡此前已登记：{card}"
+fixed_disk = "系统将 {root} 识别为固定磁盘。若为硬盘而非读卡器，请使用 cardcopy forget 移除"
+one_time_folder = "{path} 是固定磁盘或系统盘上的文件夹，不能登记。如需拷贝，请使用：cardcopy copy --virtual \"{path}\" …"
+forget_none = "没有序列号为 {serial} 的已登记的卡"
+forgotten = "已移除登记的卡：「{label}」 序列号 {serial}"
+virtual_made = "已生成虚拟卡：{path}（{count} 个素材文件）"
+exit = "Magpie 正常退出"
+config_file = "配置文件：{path}"
+log_dir = "日志目录：{path}"
+root = "存储位置：{path}"
+root_none = "存储位置：未设置（使用 cardcopy config set-root <路径> 设置）"
+layout = "文件夹结构：{layout}"
+hash = "校验算法：{hash}"
+rules = "识别规则：{rules}"
+known_count = "已登记的卡：{count} 张"
+list_volumes_failed = "无法读取磁盘列表"
+list_volumes_error = "无法读取磁盘列表：{error}"
+volumes = "卷："
+volume = "  {root} 「{label}」 {kind} 总线 {bus}{system}{pagefile} {fs} 序列号 {serial} 容量 {total} 已用 {used}"
+system_tag = "（系统盘）"
+pagefile_tag = "（有页面文件）"
+no_cards = "未检测到素材卡。"
+cards = "素材卡："
+known_title = "已登记的卡："
+known_item = "  「{label}」 序列号 {serial} （添加于 {added}）"
+bad_serial = "序列号格式无效：{value}（应为 XXXX-XXXX）"
+card_line = "  {card}（识别依据：{basis}）"
+card_files = "    文件数 {count}，总大小 {size}"
+card_scan_failed = "    无法读取文件列表：{error}"
+watching = "正在监测素材卡，间隔 {interval} ms，按 Ctrl+C 退出…"
+removed = "  已移除：{root}"
+no_root = "未设置存储位置：请运行 cardcopy config set-root <路径>，或使用 --root"
+target = "目标文件夹：{path}"
+user_choice = "用户选择：项目「{project}」，日期 {date}，目标 {path}"
+user_choice_append = "用户选择：项目「{project}」，日期 {date}，目标 {path}，追加到现有文件夹"
+phase_copy = "拷贝"
+phase_verify = "校验"
+eta = "剩余 {eta}"
+summary = "源文件 {files} 个（{size}）：拷贝 {copied}，目标已存在 {identical}，续传 {resumed}，此前已校验 {verified}，失败 {failed}"
+verify_ok = "校验结果：全部通过 ✔"
+verify_failed = "校验结果：未通过 ✘，失败的文件："
+retry_hint = "如需重新拷贝，请使用相同命令并添加 --append"
+bad_drive = "盘符格式无效：{value}"
+system_drive = "{letter}: 是系统盘，不能作为素材卡"
+not_a_card = "{letter}: 未识别为素材卡（不存在、未插卡或没有 DCIM 等文件夹）。如确认为素材卡，请使用 --virtual {path}"
+
+[app.input]
+bad_layout = "文件夹结构无效：{value}"
+bad_hash = "校验算法无效：{value}"
+bad_clear_mode = "清卡方式无效：{value}"
+
+[app.clear_mode]
+delete = "删除素材文件"
+format = "快速格式化"
+
+[app.language]
+unsupported = "不支持的界面语言：{value}（可选 en、zh）"
+changed = "界面语言已切换为{language}"
+name_en = "英文"
+name_zh = "中文"
+
+[app.text]
+emit_failed = "无法向界面发送事件 {event}：{error}"
+no_config_dir = "无法确定配置目录：{error}"
+logging_failed = "初始化日志失败：{error}"
+started = "Magpie {version} 启动（界面版）"
+config_load_failed = "读取配置失败：{error}"
+config_corrupt = "原配置文件已损坏，已备份为 {path}"
+closed_while_copying = "拷贝期间窗口已关闭，再次拷贝该卡可续传"
+exit = "Magpie 正常退出"
+run_failed = "界面运行出错：{error}"
+event_serialize_failed = "事件 {event} 序列化失败：{error}"
+config_save_failed = "保存配置失败：{error}"
+list_volumes_failed = "无法读取磁盘列表：{error}"
+watcher_panic = "检测素材卡时发生内部错误，将继续检测"
+stats_failed = "无法统计卡内文件：{root}：{error}"
+virtual_added = "用户添加虚拟卡：{path}"
+folder_listed = "该文件夹已在列表中"
+card_removed = "素材卡已移除"
+manual_failed = "无法添加素材卡：{path}：{error}"
+manual_registered = "用户登记素材卡：{root} 「{label}」 序列号 {serial}"
+manual_known = "该卡此前已登记：{root} 「{label}」 序列号 {serial}"
+manual_fixed_disk = "系统将 {root} 识别为本地磁盘。若为硬盘而非读卡器，请在「设置」中移除"
+manual_message_new = "已登记素材卡（卷标「{label}」，序列号 {serial}），此后自动识别。"
+manual_message_known = "该卡此前已登记（卷标「{label}」，序列号 {serial}）。"
+manual_one_time = "用户添加文件夹来源（仅本次）：{path}"
+manual_one_time_message = "固定磁盘或系统盘上的文件夹仅作为本次来源，不会登记。"
+template_saved = "结构模板已保存：{name}"
+settings_saved = "设置已保存：存储位置 {root}，结构 {layout}，算法 {hash}，识别规则 {rules} 条（启用 {enabled} 条）"
+not_set = "未设置"
+known_removed = "用户移除已登记的卡：「{label}」 序列号 {serial}"
+virtual_removed = "用户移除虚拟卡：{key}"
+project_required = "请填写项目名称"
+user_choice = "用户选择：卡 {card}，项目「{project}」，日期 {date}，目标 {path}"
+user_choice_append = "用户选择：卡 {card}，项目「{project}」，日期 {date}，目标 {path}（追加到现有文件夹）"
+copy_running = "正在拷贝"
+copy_aborted = "拷贝中止：{error}"
+copy_thread_failed = "无法开始拷贝：{error}"
+copy_cancel_requested = "用户请求取消拷贝并删除已拷贝的文件"
+copy_pause_requested = "用户请求暂停拷贝"
+no_copy_running = "没有正在进行的拷贝"
+copy_ending = "拷贝即将完成"
+eject_busy = "任务进行中，不能弹出"
+eject_requested = "用户请求安全弹出：{root}"
+internal_error = "程序内部错误，任务已中止，详见运行日志"
+nothing_to_clear = "没有可清除的素材卡，请先完成拷贝并通过校验"
+
+[import.layout_name]
+preserve_structure = "保留原始目录结构"
+flat = "单一文件夹"
+custom = "自定义结构"
+
+[structure.error]
+template_name = "请填写模板名称"
+template_duplicate = "模板名称重复：{name}"
+template_row = "模板「{name}」：{error}"
+template_missing = "默认模板不存在"
+folder_name = "文件夹名称无效：{name}"
+too_deep = "子文件夹最多 {max} 层：{path}"
+too_many = "子文件夹最多 {max} 个"
+unrouted = "文件未指定目标文件夹，请核对文件夹结构后重试：{file}"
+bad_request = "文件夹结构参数无效：{value}"
+not_ready = "尚未读取拍摄信息，不能按相机或类型分类"
